@@ -3,31 +3,187 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MarkDraft — Markdown & Math Editor & PDF Viewer</title>
+<title>MarkDraft - Study Notes</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231C1C1A'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='14' font-weight='700' fill='%23FFFFFF' text-anchor='middle'%3EM%E2%86%93%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
 <!-- KaTeX for LaTeX Math Rendering -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/mhchem.min.js"></script>
 
 <!-- Highlight.js for Syntax Highlighting -->
 <link rel="stylesheet" id="hljs-light-theme" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
 <link rel="stylesheet" id="hljs-dark-theme" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" disabled>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/verilog.min.js"></script>
 
 <!-- Marked for Markdown Parsing -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.6/marked.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+<script>
+/*
+# License information
+
+## Contribution License Agreement
+
+If you contribute code to this project, you are implicitly allowing your code
+to be distributed under the MIT license. You are also implicitly verifying that
+all code is your original work. `</legalese>`
+
+## Marked
+
+Copyright (c) 2018+, MarkedJS (https://github.com/markedjs/)
+Copyright (c) 2011-2018, Christopher Jeffrey (https://github.com/chjj/)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+## Markdown
+
+Copyright © 2004, John Gruber
+http://daringfireball.net/
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+* Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+* Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+* Neither the name “Markdown” nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
+
+This software is provided by the copyright holders and contributors “as is” and any express or implied warranties, including, but not limited to, the implied warranties of merchantability and fitness for a particular purpose are disclaimed. In no event shall the copyright owner or contributors be liable for any direct, indirect, incidental, special, exemplary, or consequential damages (including, but not limited to, procurement of substitute goods or services; loss of use, data, or profits; or business interruption) however caused and on any theory of liability, whether in contract, strict liability, or tort (including negligence or otherwise) arising in any way out of the use of this software, even if advised of the possibility of such damage.
+
+*/
+/**
+ * marked v17.0.6 - a markdown parser
+ * Copyright (c) 2018-2026, MarkedJS. (MIT License)
+ * Copyright (c) 2011-2018, Christopher Jeffrey. (MIT License)
+ * https://github.com/markedjs/marked
+ */
+
+/**
+ * DO NOT EDIT THIS FILE
+ * The code in this file is generated from files in ./src/
+ */
+(function(g,f){if(typeof exports=="object"&&typeof module<"u"){module.exports=f()}else if("function"==typeof define && define.amd){define("marked",f)}else {g["marked"]=f()}}(typeof globalThis < "u" ? globalThis : typeof self < "u" ? self : this,function(){var exports={};var __exports=exports;var module={exports};
+"use strict";var G=Object.defineProperty;var Re=Object.getOwnPropertyDescriptor;var Oe=Object.getOwnPropertyNames;var Te=Object.prototype.hasOwnProperty;var we=(l,e)=>{for(var t in e)G(l,t,{get:e[t],enumerable:!0})},ye=(l,e,t,n)=>{if(e&&typeof e=="object"||typeof e=="function")for(let r of Oe(e))!Te.call(l,r)&&r!==t&&G(l,r,{get:()=>e[r],enumerable:!(n=Re(e,r))||n.enumerable});return l};var Pe=l=>ye(G({},"__esModule",{value:!0}),l);var xt={};we(xt,{Hooks:()=>P,Lexer:()=>x,Marked:()=>A,Parser:()=>b,Renderer:()=>y,TextRenderer:()=>S,Tokenizer:()=>w,defaults:()=>R,getDefaults:()=>_,lexer:()=>mt,marked:()=>g,options:()=>pt,parse:()=>gt,parseInline:()=>dt,parser:()=>ft,setOptions:()=>ct,use:()=>ht,walkTokens:()=>kt});module.exports=Pe(xt);function _(){return{async:!1,breaks:!1,extensions:null,gfm:!0,hooks:null,pedantic:!1,renderer:null,silent:!1,tokenizer:null,walkTokens:null}}var R=_();function N(l){R=l}var L={exec:()=>null};function k(l,e=""){let t=typeof l=="string"?l:l.source,n={replace:(r,i)=>{let s=typeof i=="string"?i:i.source;return s=s.replace(m.caret,"$1"),t=t.replace(r,s),n},getRegex:()=>new RegExp(t,e)};return n}var Se=(()=>{try{return!!new RegExp("(?<=1)(?<!1)")}catch{return!1}})(),m={codeRemoveIndent:/^(?: {1,4}| {0,3}\t)/gm,outputLinkReplace:/\\([\[\]])/g,indentCodeCompensation:/^(\s+)(?:```)/,beginningSpace:/^\s+/,endingHash:/#$/,startingSpaceChar:/^ /,endingSpaceChar:/ $/,nonSpaceChar:/[^ ]/,newLineCharGlobal:/\n/g,tabCharGlobal:/\t/g,multipleSpaceGlobal:/\s+/g,blankLine:/^[ \t]*$/,doubleBlankLine:/\n[ \t]*\n[ \t]*$/,blockquoteStart:/^ {0,3}>/,blockquoteSetextReplace:/\n {0,3}((?:=+|-+) *)(?=\n|$)/g,blockquoteSetextReplace2:/^ {0,3}>[ \t]?/gm,listReplaceNesting:/^ {1,4}(?=( {4})*[^ ])/g,listIsTask:/^\[[ xX]\] +\S/,listReplaceTask:/^\[[ xX]\] +/,listTaskCheckbox:/\[[ xX]\]/,anyLine:/\n.*\n/,hrefBrackets:/^<(.*)>$/,tableDelimiter:/[:|]/,tableAlignChars:/^\||\| *$/g,tableRowBlankLine:/\n[ \t]*$/,tableAlignRight:/^ *-+: *$/,tableAlignCenter:/^ *:-+: *$/,tableAlignLeft:/^ *:-+ *$/,startATag:/^<a /i,endATag:/^<\/a>/i,startPreScriptTag:/^<(pre|code|kbd|script)(\s|>)/i,endPreScriptTag:/^<\/(pre|code|kbd|script)(\s|>)/i,startAngleBracket:/^</,endAngleBracket:/>$/,pedanticHrefTitle:/^([^'"]*[^\s])\s+(['"])(.*)\2/,unicodeAlphaNumeric:/[\p{L}\p{N}]/u,escapeTest:/[&<>"']/,escapeReplace:/[&<>"']/g,escapeTestNoEncode:/[<>"']|&(?!(#\d{1,7}|#[Xx][a-fA-F0-9]{1,6}|\w+);)/,escapeReplaceNoEncode:/[<>"']|&(?!(#\d{1,7}|#[Xx][a-fA-F0-9]{1,6}|\w+);)/g,caret:/(^|[^\[])\^/g,percentDecode:/%25/g,findPipe:/\|/g,splitPipe:/ \|/,slashPipe:/\\\|/g,carriageReturn:/\r\n|\r/g,spaceLine:/^ +$/gm,notSpaceStart:/^\S*/,endingNewline:/\n$/,listItemRegex:l=>new RegExp(`^( {0,3}${l})((?:[	 ][^\\n]*)?(?:\\n|$))`),nextBulletRegex:l=>new RegExp(`^ {0,${Math.min(3,l-1)}}(?:[*+-]|\\d{1,9}[.)])((?:[ 	][^\\n]*)?(?:\\n|$))`),hrRegex:l=>new RegExp(`^ {0,${Math.min(3,l-1)}}((?:- *){3,}|(?:_ *){3,}|(?:\\* *){3,})(?:\\n+|$)`),fencesBeginRegex:l=>new RegExp(`^ {0,${Math.min(3,l-1)}}(?:\`\`\`|~~~)`),headingBeginRegex:l=>new RegExp(`^ {0,${Math.min(3,l-1)}}#`),htmlBeginRegex:l=>new RegExp(`^ {0,${Math.min(3,l-1)}}<(?:[a-z].*>|!--)`,"i"),blockquoteBeginRegex:l=>new RegExp(`^ {0,${Math.min(3,l-1)}}>`)},$e=/^(?:[ \t]*(?:\n|$))+/,_e=/^((?: {4}| {0,3}\t)[^\n]+(?:\n(?:[ \t]*(?:\n|$))*)?)+/,Le=/^ {0,3}(`{3,}(?=[^`\n]*(?:\n|$))|~{3,})([^\n]*)(?:\n|$)(?:|([\s\S]*?)(?:\n|$))(?: {0,3}\1[~`]* *(?=\n|$)|$)/,B=/^ {0,3}((?:-[\t ]*){3,}|(?:_[ \t]*){3,}|(?:\*[ \t]*){3,})(?:\n+|$)/,Me=/^ {0,3}(#{1,6})(?=\s|$)(.*)(?:\n+|$)/,j=/ {0,3}(?:[*+-]|\d{1,9}[.)])/,ie=/^(?!bull |blockCode|fences|blockquote|heading|html|table)((?:.|\n(?!\s*?\n|bull |blockCode|fences|blockquote|heading|html|table))+?)\n {0,3}(=+|-+) *(?:\n+|$)/,oe=k(ie).replace(/bull/g,j).replace(/blockCode/g,/(?: {4}| {0,3}\t)/).replace(/fences/g,/ {0,3}(?:`{3,}|~{3,})/).replace(/blockquote/g,/ {0,3}>/).replace(/heading/g,/ {0,3}#{1,6}/).replace(/html/g,/ {0,3}<[^\n>]+>\n/).replace(/\|table/g,"").getRegex(),ze=k(ie).replace(/bull/g,j).replace(/blockCode/g,/(?: {4}| {0,3}\t)/).replace(/fences/g,/ {0,3}(?:`{3,}|~{3,})/).replace(/blockquote/g,/ {0,3}>/).replace(/heading/g,/ {0,3}#{1,6}/).replace(/html/g,/ {0,3}<[^\n>]+>\n/).replace(/table/g,/ {0,3}\|?(?:[:\- ]*\|)+[\:\- ]*\n/).getRegex(),F=/^([^\n]+(?:\n(?!hr|heading|lheading|blockquote|fences|list|html|table| +\n)[^\n]+)*)/,Ee=/^[^\n]+/,U=/(?!\s*\])(?:\\[\s\S]|[^\[\]\\])+/,Ie=k(/^ {0,3}\[(label)\]: *(?:\n[ \t]*)?([^<\s][^\s]*|<.*?>)(?:(?: +(?:\n[ \t]*)?| *\n[ \t]*)(title))? *(?:\n+|$)/).replace("label",U).replace("title",/(?:"(?:\\"?|[^"\\])*"|'[^'\n]*(?:\n[^'\n]+)*\n?'|\([^()]*\))/).getRegex(),Ae=k(/^(bull)([ \t][^\n]+?)?(?:\n|$)/).replace(/bull/g,j).getRegex(),v="address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|meta|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul",K=/<!--(?:-?>|[\s\S]*?(?:-->|$))/,Ce=k("^ {0,3}(?:<(script|pre|style|textarea)[\\s>][\\s\\S]*?(?:</\\1>[^\\n]*\\n+|$)|comment[^\\n]*(\\n+|$)|<\\?[\\s\\S]*?(?:\\?>\\n*|$)|<![A-Z][\\s\\S]*?(?:>\\n*|$)|<!\\[CDATA\\[[\\s\\S]*?(?:\\]\\]>\\n*|$)|</?(tag)(?: +|\\n|/?>)[\\s\\S]*?(?:(?:\\n[ 	]*)+\\n|$)|<(?!script|pre|style|textarea)([a-z][\\w-]*)(?:attribute)*? */?>(?=[ \\t]*(?:\\n|$))[\\s\\S]*?(?:(?:\\n[ 	]*)+\\n|$)|</(?!script|pre|style|textarea)[a-z][\\w-]*\\s*>(?=[ \\t]*(?:\\n|$))[\\s\\S]*?(?:(?:\\n[ 	]*)+\\n|$))","i").replace("comment",K).replace("tag",v).replace("attribute",/ +[a-zA-Z:_][\w.:-]*(?: *= *"[^"\n]*"| *= *'[^'\n]*'| *= *[^\s"'=<>`]+)?/).getRegex(),ae=k(F).replace("hr",B).replace("heading"," {0,3}#{1,6}(?:\\s|$)").replace("|lheading","").replace("|table","").replace("blockquote"," {0,3}>").replace("fences"," {0,3}(?:`{3,}(?=[^`\\n]*\\n)|~{3,})[^\\n]*\\n").replace("list"," {0,3}(?:[*+-]|1[.)])[ \\t]").replace("html","</?(?:tag)(?: +|\\n|/?>)|<(?:script|pre|style|textarea|!--)").replace("tag",v).getRegex(),Be=k(/^( {0,3}> ?(paragraph|[^\n]*)(?:\n|$))+/).replace("paragraph",ae).getRegex(),W={blockquote:Be,code:_e,def:Ie,fences:Le,heading:Me,hr:B,html:Ce,lheading:oe,list:Ae,newline:$e,paragraph:ae,table:L,text:Ee},re=k("^ *([^\\n ].*)\\n {0,3}((?:\\| *)?:?-+:? *(?:\\| *:?-+:? *)*(?:\\| *)?)(?:\\n((?:(?! *\\n|hr|heading|blockquote|code|fences|list|html).*(?:\\n|$))*)\\n*|$)").replace("hr",B).replace("heading"," {0,3}#{1,6}(?:\\s|$)").replace("blockquote"," {0,3}>").replace("code","(?: {4}| {0,3}	)[^\\n]").replace("fences"," {0,3}(?:`{3,}(?=[^`\\n]*\\n)|~{3,})[^\\n]*\\n").replace("list"," {0,3}(?:[*+-]|1[.)])[ \\t]").replace("html","</?(?:tag)(?: +|\\n|/?>)|<(?:script|pre|style|textarea|!--)").replace("tag",v).getRegex(),De={...W,lheading:ze,table:re,paragraph:k(F).replace("hr",B).replace("heading"," {0,3}#{1,6}(?:\\s|$)").replace("|lheading","").replace("table",re).replace("blockquote"," {0,3}>").replace("fences"," {0,3}(?:`{3,}(?=[^`\\n]*\\n)|~{3,})[^\\n]*\\n").replace("list"," {0,3}(?:[*+-]|1[.)])[ \\t]").replace("html","</?(?:tag)(?: +|\\n|/?>)|<(?:script|pre|style|textarea|!--)").replace("tag",v).getRegex()},qe={...W,html:k(`^ *(?:comment *(?:\\n|\\s*$)|<(tag)[\\s\\S]+?</\\1> *(?:\\n{2,}|\\s*$)|<tag(?:"[^"]*"|'[^']*'|\\s[^'"/>\\s]*)*?/?> *(?:\\n{2,}|\\s*$))`).replace("comment",K).replace(/tag/g,"(?!(?:a|em|strong|small|s|cite|q|dfn|abbr|data|time|code|var|samp|kbd|sub|sup|i|b|u|mark|ruby|rt|rp|bdi|bdo|span|br|wbr|ins|del|img)\\b)\\w+(?!:|[^\\w\\s@]*@)\\b").getRegex(),def:/^ *\[([^\]]+)\]: *<?([^\s>]+)>?(?: +(["(][^\n]+[")]))? *(?:\n+|$)/,heading:/^(#{1,6})(.*)(?:\n+|$)/,fences:L,lheading:/^(.+?)\n {0,3}(=+|-+) *(?:\n+|$)/,paragraph:k(F).replace("hr",B).replace("heading",` *#{1,6} *[^
+]`).replace("lheading",oe).replace("|table","").replace("blockquote"," {0,3}>").replace("|fences","").replace("|list","").replace("|html","").replace("|tag","").getRegex()},ve=/^\\([!"#$%&'()*+,\-./:;<=>?@\[\]\\^_`{|}~])/,He=/^(`+)([^`]|[^`][\s\S]*?[^`])\1(?!`)/,le=/^( {2,}|\\)\n(?!\s*$)/,Ze=/^(`+|[^`])(?:(?= {2,}\n)|[\s\S]*?(?:(?=[\\<!\[`*_]|\b_|$)|[^ ](?= {2,}\n)))/,z=/[\p{P}\p{S}]/u,H=/[\s\p{P}\p{S}]/u,X=/[^\s\p{P}\p{S}]/u,Ge=k(/^((?![*_])punctSpace)/,"u").replace(/punctSpace/g,H).getRegex(),ue=/(?!~)[\p{P}\p{S}]/u,Ne=/(?!~)[\s\p{P}\p{S}]/u,Qe=/(?:[^\s\p{P}\p{S}]|~)/u,je=k(/link|precode-code|html/,"g").replace("link",/\[(?:[^\[\]`]|(?<a>`+)[^`]+\k<a>(?!`))*?\]\((?:\\[\s\S]|[^\\\(\)]|\((?:\\[\s\S]|[^\\\(\)])*\))*\)/).replace("precode-",Se?"(?<!`)()":"(^^|[^`])").replace("code",/(?<b>`+)[^`]+\k<b>(?!`)/).replace("html",/<(?! )[^<>]*?>/).getRegex(),pe=/^(?:\*+(?:((?!\*)punct)|([^\s*]))?)|^_+(?:((?!_)punct)|([^\s_]))?/,Fe=k(pe,"u").replace(/punct/g,z).getRegex(),Ue=k(pe,"u").replace(/punct/g,ue).getRegex(),ce="^[^_*]*?__[^_*]*?\\*[^_*]*?(?=__)|[^*]+(?=[^*])|(?!\\*)punct(\\*+)(?=[\\s]|$)|notPunctSpace(\\*+)(?!\\*)(?=punctSpace|$)|(?!\\*)punctSpace(\\*+)(?=notPunctSpace)|[\\s](\\*+)(?!\\*)(?=punct)|(?!\\*)punct(\\*+)(?!\\*)(?=punct)|notPunctSpace(\\*+)(?=notPunctSpace)",Ke=k(ce,"gu").replace(/notPunctSpace/g,X).replace(/punctSpace/g,H).replace(/punct/g,z).getRegex(),We=k(ce,"gu").replace(/notPunctSpace/g,Qe).replace(/punctSpace/g,Ne).replace(/punct/g,ue).getRegex(),Xe=k("^[^_*]*?\\*\\*[^_*]*?_[^_*]*?(?=\\*\\*)|[^_]+(?=[^_])|(?!_)punct(_+)(?=[\\s]|$)|notPunctSpace(_+)(?!_)(?=punctSpace|$)|(?!_)punctSpace(_+)(?=notPunctSpace)|[\\s](_+)(?!_)(?=punct)|(?!_)punct(_+)(?!_)(?=punct)","gu").replace(/notPunctSpace/g,X).replace(/punctSpace/g,H).replace(/punct/g,z).getRegex(),Je=k(/^~~?(?:((?!~)punct)|[^\s~])/,"u").replace(/punct/g,z).getRegex(),Ve="^[^~]+(?=[^~])|(?!~)punct(~~?)(?=[\\s]|$)|notPunctSpace(~~?)(?!~)(?=punctSpace|$)|(?!~)punctSpace(~~?)(?=notPunctSpace)|[\\s](~~?)(?!~)(?=punct)|(?!~)punct(~~?)(?!~)(?=punct)|notPunctSpace(~~?)(?=notPunctSpace)",Ye=k(Ve,"gu").replace(/notPunctSpace/g,X).replace(/punctSpace/g,H).replace(/punct/g,z).getRegex(),et=k(/\\(punct)/,"gu").replace(/punct/g,z).getRegex(),tt=k(/^<(scheme:[^\s\x00-\x1f<>]*|email)>/).replace("scheme",/[a-zA-Z][a-zA-Z0-9+.-]{1,31}/).replace("email",/[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+(@)[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+(?![-_])/).getRegex(),nt=k(K).replace("(?:-->|$)","-->").getRegex(),rt=k("^comment|^</[a-zA-Z][\\w:-]*\\s*>|^<[a-zA-Z][\\w-]*(?:attribute)*?\\s*/?>|^<\\?[\\s\\S]*?\\?>|^<![a-zA-Z]+\\s[\\s\\S]*?>|^<!\\[CDATA\\[[\\s\\S]*?\\]\\]>").replace("comment",nt).replace("attribute",/\s+[a-zA-Z:_][\w.:-]*(?:\s*=\s*"[^"]*"|\s*=\s*'[^']*'|\s*=\s*[^\s"'=<>`]+)?/).getRegex(),q=/(?:\[(?:\\[\s\S]|[^\[\]\\])*\]|\\[\s\S]|`+(?!`)[^`]*?`+(?!`)|``+(?=\])|[^\[\]\\`])*?/,st=k(/^!?\[(label)\]\(\s*(href)(?:(?:[ \t]+(?:\n[ \t]*)?|\n[ \t]*)(title))?\s*\)/).replace("label",q).replace("href",/<(?:\\.|[^\n<>\\])+>|[^ \t\n\x00-\x1f]*/).replace("title",/"(?:\\"?|[^"\\])*"|'(?:\\'?|[^'\\])*'|\((?:\\\)?|[^)\\])*\)/).getRegex(),he=k(/^!?\[(label)\]\[(ref)\]/).replace("label",q).replace("ref",U).getRegex(),ke=k(/^!?\[(ref)\](?:\[\])?/).replace("ref",U).getRegex(),it=k("reflink|nolink(?!\\()","g").replace("reflink",he).replace("nolink",ke).getRegex(),se=/[hH][tT][tT][pP][sS]?|[fF][tT][pP]/,J={_backpedal:L,anyPunctuation:et,autolink:tt,blockSkip:je,br:le,code:He,del:L,delLDelim:L,delRDelim:L,emStrongLDelim:Fe,emStrongRDelimAst:Ke,emStrongRDelimUnd:Xe,escape:ve,link:st,nolink:ke,punctuation:Ge,reflink:he,reflinkSearch:it,tag:rt,text:Ze,url:L},ot={...J,link:k(/^!?\[(label)\]\((.*?)\)/).replace("label",q).getRegex(),reflink:k(/^!?\[(label)\]\s*\[([^\]]*)\]/).replace("label",q).getRegex()},Q={...J,emStrongRDelimAst:We,emStrongLDelim:Ue,delLDelim:Je,delRDelim:Ye,url:k(/^((?:protocol):\/\/|www\.)(?:[a-zA-Z0-9\-]+\.?)+[^\s<]*|^email/).replace("protocol",se).replace("email",/[A-Za-z0-9._+-]+(@)[a-zA-Z0-9-_]+(?:\.[a-zA-Z0-9-_]*[a-zA-Z0-9])+(?![-_])/).getRegex(),_backpedal:/(?:[^?!.,:;*_'"~()&]+|\([^)]*\)|&(?![a-zA-Z0-9]+;$)|[?!.,:;*_'"~)]+(?!$))+/,del:/^(~~?)(?=[^\s~])((?:\\[\s\S]|[^\\])*?(?:\\[\s\S]|[^\s~\\]))\1(?=[^~]|$)/,text:k(/^([`~]+|[^`~])(?:(?= {2,}\n)|(?=[a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-]+@)|[\s\S]*?(?:(?=[\\<!\[`*~_]|\b_|protocol:\/\/|www\.|$)|[^ ](?= {2,}\n)|[^a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-](?=[a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-]+@)))/).replace("protocol",se).getRegex()},at={...Q,br:k(le).replace("{2,}","*").getRegex(),text:k(Q.text).replace("\\b_","\\b_| {2,}\\n").replace(/\{2,\}/g,"*").getRegex()},D={normal:W,gfm:De,pedantic:qe},E={normal:J,gfm:Q,breaks:at,pedantic:ot};var lt={"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"},de=l=>lt[l];function T(l,e){if(e){if(m.escapeTest.test(l))return l.replace(m.escapeReplace,de)}else if(m.escapeTestNoEncode.test(l))return l.replace(m.escapeReplaceNoEncode,de);return l}function V(l){try{l=encodeURI(l).replace(m.percentDecode,"%")}catch{return null}return l}function Y(l,e){let t=l.replace(m.findPipe,(i,s,a)=>{let o=!1,u=s;for(;--u>=0&&a[u]==="\\";)o=!o;return o?"|":" |"}),n=t.split(m.splitPipe),r=0;if(n[0].trim()||n.shift(),n.length>0&&!n.at(-1)?.trim()&&n.pop(),e)if(n.length>e)n.splice(e);else for(;n.length<e;)n.push("");for(;r<n.length;r++)n[r]=n[r].trim().replace(m.slashPipe,"|");return n}function I(l,e,t){let n=l.length;if(n===0)return"";let r=0;for(;r<n;){let i=l.charAt(n-r-1);if(i===e&&!t)r++;else if(i!==e&&t)r++;else break}return l.slice(0,n-r)}function ge(l,e){if(l.indexOf(e[1])===-1)return-1;let t=0;for(let n=0;n<l.length;n++)if(l[n]==="\\")n++;else if(l[n]===e[0])t++;else if(l[n]===e[1]&&(t--,t<0))return n;return t>0?-2:-1}function fe(l,e=0){let t=e,n="";for(let r of l)if(r==="	"){let i=4-t%4;n+=" ".repeat(i),t+=i}else n+=r,t++;return n}function me(l,e,t,n,r){let i=e.href,s=e.title||null,a=l[1].replace(r.other.outputLinkReplace,"$1");n.state.inLink=!0;let o={type:l[0].charAt(0)==="!"?"image":"link",raw:t,href:i,title:s,text:a,tokens:n.inlineTokens(a)};return n.state.inLink=!1,o}function ut(l,e,t){let n=l.match(t.other.indentCodeCompensation);if(n===null)return e;let r=n[1];return e.split(`
+`).map(i=>{let s=i.match(t.other.beginningSpace);if(s===null)return i;let[a]=s;return a.length>=r.length?i.slice(r.length):i}).join(`
+`)}var w=class{options;rules;lexer;constructor(e){this.options=e||R}space(e){let t=this.rules.block.newline.exec(e);if(t&&t[0].length>0)return{type:"space",raw:t[0]}}code(e){let t=this.rules.block.code.exec(e);if(t){let n=t[0].replace(this.rules.other.codeRemoveIndent,"");return{type:"code",raw:t[0],codeBlockStyle:"indented",text:this.options.pedantic?n:I(n,`
+`)}}}fences(e){let t=this.rules.block.fences.exec(e);if(t){let n=t[0],r=ut(n,t[3]||"",this.rules);return{type:"code",raw:n,lang:t[2]?t[2].trim().replace(this.rules.inline.anyPunctuation,"$1"):t[2],text:r}}}heading(e){let t=this.rules.block.heading.exec(e);if(t){let n=t[2].trim();if(this.rules.other.endingHash.test(n)){let r=I(n,"#");(this.options.pedantic||!r||this.rules.other.endingSpaceChar.test(r))&&(n=r.trim())}return{type:"heading",raw:t[0],depth:t[1].length,text:n,tokens:this.lexer.inline(n)}}}hr(e){let t=this.rules.block.hr.exec(e);if(t)return{type:"hr",raw:I(t[0],`
+`)}}blockquote(e){let t=this.rules.block.blockquote.exec(e);if(t){let n=I(t[0],`
+`).split(`
+`),r="",i="",s=[];for(;n.length>0;){let a=!1,o=[],u;for(u=0;u<n.length;u++)if(this.rules.other.blockquoteStart.test(n[u]))o.push(n[u]),a=!0;else if(!a)o.push(n[u]);else break;n=n.slice(u);let p=o.join(`
+`),c=p.replace(this.rules.other.blockquoteSetextReplace,`
+    $1`).replace(this.rules.other.blockquoteSetextReplace2,"");r=r?`${r}
+${p}`:p,i=i?`${i}
+${c}`:c;let d=this.lexer.state.top;if(this.lexer.state.top=!0,this.lexer.blockTokens(c,s,!0),this.lexer.state.top=d,n.length===0)break;let h=s.at(-1);if(h?.type==="code")break;if(h?.type==="blockquote"){let O=h,f=O.raw+`
+`+n.join(`
+`),$=this.blockquote(f);s[s.length-1]=$,r=r.substring(0,r.length-O.raw.length)+$.raw,i=i.substring(0,i.length-O.text.length)+$.text;break}else if(h?.type==="list"){let O=h,f=O.raw+`
+`+n.join(`
+`),$=this.list(f);s[s.length-1]=$,r=r.substring(0,r.length-h.raw.length)+$.raw,i=i.substring(0,i.length-O.raw.length)+$.raw,n=f.substring(s.at(-1).raw.length).split(`
+`);continue}}return{type:"blockquote",raw:r,tokens:s,text:i}}}list(e){let t=this.rules.block.list.exec(e);if(t){let n=t[1].trim(),r=n.length>1,i={type:"list",raw:"",ordered:r,start:r?+n.slice(0,-1):"",loose:!1,items:[]};n=r?`\\d{1,9}\\${n.slice(-1)}`:`\\${n}`,this.options.pedantic&&(n=r?n:"[*+-]");let s=this.rules.other.listItemRegex(n),a=!1;for(;e;){let u=!1,p="",c="";if(!(t=s.exec(e))||this.rules.block.hr.test(e))break;p=t[0],e=e.substring(p.length);let d=fe(t[2].split(`
+`,1)[0],t[1].length),h=e.split(`
+`,1)[0],O=!d.trim(),f=0;if(this.options.pedantic?(f=2,c=d.trimStart()):O?f=t[1].length+1:(f=d.search(this.rules.other.nonSpaceChar),f=f>4?1:f,c=d.slice(f),f+=t[1].length),O&&this.rules.other.blankLine.test(h)&&(p+=h+`
+`,e=e.substring(h.length+1),u=!0),!u){let $=this.rules.other.nextBulletRegex(f),ee=this.rules.other.hrRegex(f),te=this.rules.other.fencesBeginRegex(f),ne=this.rules.other.headingBeginRegex(f),xe=this.rules.other.htmlBeginRegex(f),be=this.rules.other.blockquoteBeginRegex(f);for(;e;){let Z=e.split(`
+`,1)[0],C;if(h=Z,this.options.pedantic?(h=h.replace(this.rules.other.listReplaceNesting,"  "),C=h):C=h.replace(this.rules.other.tabCharGlobal,"    "),te.test(h)||ne.test(h)||xe.test(h)||be.test(h)||$.test(h)||ee.test(h))break;if(C.search(this.rules.other.nonSpaceChar)>=f||!h.trim())c+=`
+`+C.slice(f);else{if(O||d.replace(this.rules.other.tabCharGlobal,"    ").search(this.rules.other.nonSpaceChar)>=4||te.test(d)||ne.test(d)||ee.test(d))break;c+=`
+`+h}O=!h.trim(),p+=Z+`
+`,e=e.substring(Z.length+1),d=C.slice(f)}}i.loose||(a?i.loose=!0:this.rules.other.doubleBlankLine.test(p)&&(a=!0)),i.items.push({type:"list_item",raw:p,task:!!this.options.gfm&&this.rules.other.listIsTask.test(c),loose:!1,text:c,tokens:[]}),i.raw+=p}let o=i.items.at(-1);if(o)o.raw=o.raw.trimEnd(),o.text=o.text.trimEnd();else return;i.raw=i.raw.trimEnd();for(let u of i.items){if(this.lexer.state.top=!1,u.tokens=this.lexer.blockTokens(u.text,[]),u.task){if(u.text=u.text.replace(this.rules.other.listReplaceTask,""),u.tokens[0]?.type==="text"||u.tokens[0]?.type==="paragraph"){u.tokens[0].raw=u.tokens[0].raw.replace(this.rules.other.listReplaceTask,""),u.tokens[0].text=u.tokens[0].text.replace(this.rules.other.listReplaceTask,"");for(let c=this.lexer.inlineQueue.length-1;c>=0;c--)if(this.rules.other.listIsTask.test(this.lexer.inlineQueue[c].src)){this.lexer.inlineQueue[c].src=this.lexer.inlineQueue[c].src.replace(this.rules.other.listReplaceTask,"");break}}let p=this.rules.other.listTaskCheckbox.exec(u.raw);if(p){let c={type:"checkbox",raw:p[0]+" ",checked:p[0]!=="[ ]"};u.checked=c.checked,i.loose?u.tokens[0]&&["paragraph","text"].includes(u.tokens[0].type)&&"tokens"in u.tokens[0]&&u.tokens[0].tokens?(u.tokens[0].raw=c.raw+u.tokens[0].raw,u.tokens[0].text=c.raw+u.tokens[0].text,u.tokens[0].tokens.unshift(c)):u.tokens.unshift({type:"paragraph",raw:c.raw,text:c.raw,tokens:[c]}):u.tokens.unshift(c)}}if(!i.loose){let p=u.tokens.filter(d=>d.type==="space"),c=p.length>0&&p.some(d=>this.rules.other.anyLine.test(d.raw));i.loose=c}}if(i.loose)for(let u of i.items){u.loose=!0;for(let p of u.tokens)p.type==="text"&&(p.type="paragraph")}return i}}html(e){let t=this.rules.block.html.exec(e);if(t)return{type:"html",block:!0,raw:t[0],pre:t[1]==="pre"||t[1]==="script"||t[1]==="style",text:t[0]}}def(e){let t=this.rules.block.def.exec(e);if(t){let n=t[1].toLowerCase().replace(this.rules.other.multipleSpaceGlobal," "),r=t[2]?t[2].replace(this.rules.other.hrefBrackets,"$1").replace(this.rules.inline.anyPunctuation,"$1"):"",i=t[3]?t[3].substring(1,t[3].length-1).replace(this.rules.inline.anyPunctuation,"$1"):t[3];return{type:"def",tag:n,raw:t[0],href:r,title:i}}}table(e){let t=this.rules.block.table.exec(e);if(!t||!this.rules.other.tableDelimiter.test(t[2]))return;let n=Y(t[1]),r=t[2].replace(this.rules.other.tableAlignChars,"").split("|"),i=t[3]?.trim()?t[3].replace(this.rules.other.tableRowBlankLine,"").split(`
+`):[],s={type:"table",raw:t[0],header:[],align:[],rows:[]};if(n.length===r.length){for(let a of r)this.rules.other.tableAlignRight.test(a)?s.align.push("right"):this.rules.other.tableAlignCenter.test(a)?s.align.push("center"):this.rules.other.tableAlignLeft.test(a)?s.align.push("left"):s.align.push(null);for(let a=0;a<n.length;a++)s.header.push({text:n[a],tokens:this.lexer.inline(n[a]),header:!0,align:s.align[a]});for(let a of i)s.rows.push(Y(a,s.header.length).map((o,u)=>({text:o,tokens:this.lexer.inline(o),header:!1,align:s.align[u]})));return s}}lheading(e){let t=this.rules.block.lheading.exec(e);if(t){let n=t[1].trim();return{type:"heading",raw:t[0],depth:t[2].charAt(0)==="="?1:2,text:n,tokens:this.lexer.inline(n)}}}paragraph(e){let t=this.rules.block.paragraph.exec(e);if(t){let n=t[1].charAt(t[1].length-1)===`
+`?t[1].slice(0,-1):t[1];return{type:"paragraph",raw:t[0],text:n,tokens:this.lexer.inline(n)}}}text(e){let t=this.rules.block.text.exec(e);if(t)return{type:"text",raw:t[0],text:t[0],tokens:this.lexer.inline(t[0])}}escape(e){let t=this.rules.inline.escape.exec(e);if(t)return{type:"escape",raw:t[0],text:t[1]}}tag(e){let t=this.rules.inline.tag.exec(e);if(t)return!this.lexer.state.inLink&&this.rules.other.startATag.test(t[0])?this.lexer.state.inLink=!0:this.lexer.state.inLink&&this.rules.other.endATag.test(t[0])&&(this.lexer.state.inLink=!1),!this.lexer.state.inRawBlock&&this.rules.other.startPreScriptTag.test(t[0])?this.lexer.state.inRawBlock=!0:this.lexer.state.inRawBlock&&this.rules.other.endPreScriptTag.test(t[0])&&(this.lexer.state.inRawBlock=!1),{type:"html",raw:t[0],inLink:this.lexer.state.inLink,inRawBlock:this.lexer.state.inRawBlock,block:!1,text:t[0]}}link(e){let t=this.rules.inline.link.exec(e);if(t){let n=t[2].trim();if(!this.options.pedantic&&this.rules.other.startAngleBracket.test(n)){if(!this.rules.other.endAngleBracket.test(n))return;let s=I(n.slice(0,-1),"\\");if((n.length-s.length)%2===0)return}else{let s=ge(t[2],"()");if(s===-2)return;if(s>-1){let o=(t[0].indexOf("!")===0?5:4)+t[1].length+s;t[2]=t[2].substring(0,s),t[0]=t[0].substring(0,o).trim(),t[3]=""}}let r=t[2],i="";if(this.options.pedantic){let s=this.rules.other.pedanticHrefTitle.exec(r);s&&(r=s[1],i=s[3])}else i=t[3]?t[3].slice(1,-1):"";return r=r.trim(),this.rules.other.startAngleBracket.test(r)&&(this.options.pedantic&&!this.rules.other.endAngleBracket.test(n)?r=r.slice(1):r=r.slice(1,-1)),me(t,{href:r&&r.replace(this.rules.inline.anyPunctuation,"$1"),title:i&&i.replace(this.rules.inline.anyPunctuation,"$1")},t[0],this.lexer,this.rules)}}reflink(e,t){let n;if((n=this.rules.inline.reflink.exec(e))||(n=this.rules.inline.nolink.exec(e))){let r=(n[2]||n[1]).replace(this.rules.other.multipleSpaceGlobal," "),i=t[r.toLowerCase()];if(!i){let s=n[0].charAt(0);return{type:"text",raw:s,text:s}}return me(n,i,n[0],this.lexer,this.rules)}}emStrong(e,t,n=""){let r=this.rules.inline.emStrongLDelim.exec(e);if(!r||!r[1]&&!r[2]&&!r[3]&&!r[4]||r[4]&&n.match(this.rules.other.unicodeAlphaNumeric))return;if(!(r[1]||r[3]||"")||!n||this.rules.inline.punctuation.exec(n)){let s=[...r[0]].length-1,a,o,u=s,p=0,c=r[0][0]==="*"?this.rules.inline.emStrongRDelimAst:this.rules.inline.emStrongRDelimUnd;for(c.lastIndex=0,t=t.slice(-1*e.length+s);(r=c.exec(t))!==null;){if(a=r[1]||r[2]||r[3]||r[4]||r[5]||r[6],!a)continue;if(o=[...a].length,r[3]||r[4]){u+=o;continue}else if((r[5]||r[6])&&s%3&&!((s+o)%3)){p+=o;continue}if(u-=o,u>0)continue;o=Math.min(o,o+u+p);let d=[...r[0]][0].length,h=e.slice(0,s+r.index+d+o);if(Math.min(s,o)%2){let f=h.slice(1,-1);return{type:"em",raw:h,text:f,tokens:this.lexer.inlineTokens(f)}}let O=h.slice(2,-2);return{type:"strong",raw:h,text:O,tokens:this.lexer.inlineTokens(O)}}}}codespan(e){let t=this.rules.inline.code.exec(e);if(t){let n=t[2].replace(this.rules.other.newLineCharGlobal," "),r=this.rules.other.nonSpaceChar.test(n),i=this.rules.other.startingSpaceChar.test(n)&&this.rules.other.endingSpaceChar.test(n);return r&&i&&(n=n.substring(1,n.length-1)),{type:"codespan",raw:t[0],text:n}}}br(e){let t=this.rules.inline.br.exec(e);if(t)return{type:"br",raw:t[0]}}del(e,t,n=""){let r=this.rules.inline.delLDelim.exec(e);if(!r)return;if(!(r[1]||"")||!n||this.rules.inline.punctuation.exec(n)){let s=[...r[0]].length-1,a,o,u=s,p=this.rules.inline.delRDelim;for(p.lastIndex=0,t=t.slice(-1*e.length+s);(r=p.exec(t))!==null;){if(a=r[1]||r[2]||r[3]||r[4]||r[5]||r[6],!a||(o=[...a].length,o!==s))continue;if(r[3]||r[4]){u+=o;continue}if(u-=o,u>0)continue;o=Math.min(o,o+u);let c=[...r[0]][0].length,d=e.slice(0,s+r.index+c+o),h=d.slice(s,-s);return{type:"del",raw:d,text:h,tokens:this.lexer.inlineTokens(h)}}}}autolink(e){let t=this.rules.inline.autolink.exec(e);if(t){let n,r;return t[2]==="@"?(n=t[1],r="mailto:"+n):(n=t[1],r=n),{type:"link",raw:t[0],text:n,href:r,tokens:[{type:"text",raw:n,text:n}]}}}url(e){let t;if(t=this.rules.inline.url.exec(e)){let n,r;if(t[2]==="@")n=t[0],r="mailto:"+n;else{let i;do i=t[0],t[0]=this.rules.inline._backpedal.exec(t[0])?.[0]??"";while(i!==t[0]);n=t[0],t[1]==="www."?r="http://"+t[0]:r=t[0]}return{type:"link",raw:t[0],text:n,href:r,tokens:[{type:"text",raw:n,text:n}]}}}inlineText(e){let t=this.rules.inline.text.exec(e);if(t){let n=this.lexer.state.inRawBlock;return{type:"text",raw:t[0],text:t[0],escaped:n}}}};var x=class l{tokens;options;state;inlineQueue;tokenizer;constructor(e){this.tokens=[],this.tokens.links=Object.create(null),this.options=e||R,this.options.tokenizer=this.options.tokenizer||new w,this.tokenizer=this.options.tokenizer,this.tokenizer.options=this.options,this.tokenizer.lexer=this,this.inlineQueue=[],this.state={inLink:!1,inRawBlock:!1,top:!0};let t={other:m,block:D.normal,inline:E.normal};this.options.pedantic?(t.block=D.pedantic,t.inline=E.pedantic):this.options.gfm&&(t.block=D.gfm,this.options.breaks?t.inline=E.breaks:t.inline=E.gfm),this.tokenizer.rules=t}static get rules(){return{block:D,inline:E}}static lex(e,t){return new l(t).lex(e)}static lexInline(e,t){return new l(t).inlineTokens(e)}lex(e){e=e.replace(m.carriageReturn,`
+`),this.blockTokens(e,this.tokens);for(let t=0;t<this.inlineQueue.length;t++){let n=this.inlineQueue[t];this.inlineTokens(n.src,n.tokens)}return this.inlineQueue=[],this.tokens}blockTokens(e,t=[],n=!1){for(this.tokenizer.lexer=this,this.options.pedantic&&(e=e.replace(m.tabCharGlobal,"    ").replace(m.spaceLine,""));e;){let r;if(this.options.extensions?.block?.some(s=>(r=s.call({lexer:this},e,t))?(e=e.substring(r.raw.length),t.push(r),!0):!1))continue;if(r=this.tokenizer.space(e)){e=e.substring(r.raw.length);let s=t.at(-1);r.raw.length===1&&s!==void 0?s.raw+=`
+`:t.push(r);continue}if(r=this.tokenizer.code(e)){e=e.substring(r.raw.length);let s=t.at(-1);s?.type==="paragraph"||s?.type==="text"?(s.raw+=(s.raw.endsWith(`
+`)?"":`
+`)+r.raw,s.text+=`
+`+r.text,this.inlineQueue.at(-1).src=s.text):t.push(r);continue}if(r=this.tokenizer.fences(e)){e=e.substring(r.raw.length),t.push(r);continue}if(r=this.tokenizer.heading(e)){e=e.substring(r.raw.length),t.push(r);continue}if(r=this.tokenizer.hr(e)){e=e.substring(r.raw.length),t.push(r);continue}if(r=this.tokenizer.blockquote(e)){e=e.substring(r.raw.length),t.push(r);continue}if(r=this.tokenizer.list(e)){e=e.substring(r.raw.length),t.push(r);continue}if(r=this.tokenizer.html(e)){e=e.substring(r.raw.length),t.push(r);continue}if(r=this.tokenizer.def(e)){e=e.substring(r.raw.length);let s=t.at(-1);s?.type==="paragraph"||s?.type==="text"?(s.raw+=(s.raw.endsWith(`
+`)?"":`
+`)+r.raw,s.text+=`
+`+r.raw,this.inlineQueue.at(-1).src=s.text):this.tokens.links[r.tag]||(this.tokens.links[r.tag]={href:r.href,title:r.title},t.push(r));continue}if(r=this.tokenizer.table(e)){e=e.substring(r.raw.length),t.push(r);continue}if(r=this.tokenizer.lheading(e)){e=e.substring(r.raw.length),t.push(r);continue}let i=e;if(this.options.extensions?.startBlock){let s=1/0,a=e.slice(1),o;this.options.extensions.startBlock.forEach(u=>{o=u.call({lexer:this},a),typeof o=="number"&&o>=0&&(s=Math.min(s,o))}),s<1/0&&s>=0&&(i=e.substring(0,s+1))}if(this.state.top&&(r=this.tokenizer.paragraph(i))){let s=t.at(-1);n&&s?.type==="paragraph"?(s.raw+=(s.raw.endsWith(`
+`)?"":`
+`)+r.raw,s.text+=`
+`+r.text,this.inlineQueue.pop(),this.inlineQueue.at(-1).src=s.text):t.push(r),n=i.length!==e.length,e=e.substring(r.raw.length);continue}if(r=this.tokenizer.text(e)){e=e.substring(r.raw.length);let s=t.at(-1);s?.type==="text"?(s.raw+=(s.raw.endsWith(`
+`)?"":`
+`)+r.raw,s.text+=`
+`+r.text,this.inlineQueue.pop(),this.inlineQueue.at(-1).src=s.text):t.push(r);continue}if(e){let s="Infinite loop on byte: "+e.charCodeAt(0);if(this.options.silent){console.error(s);break}else throw new Error(s)}}return this.state.top=!0,t}inline(e,t=[]){return this.inlineQueue.push({src:e,tokens:t}),t}inlineTokens(e,t=[]){this.tokenizer.lexer=this;let n=e,r=null;if(this.tokens.links){let o=Object.keys(this.tokens.links);if(o.length>0)for(;(r=this.tokenizer.rules.inline.reflinkSearch.exec(n))!==null;)o.includes(r[0].slice(r[0].lastIndexOf("[")+1,-1))&&(n=n.slice(0,r.index)+"["+"a".repeat(r[0].length-2)+"]"+n.slice(this.tokenizer.rules.inline.reflinkSearch.lastIndex))}for(;(r=this.tokenizer.rules.inline.anyPunctuation.exec(n))!==null;)n=n.slice(0,r.index)+"++"+n.slice(this.tokenizer.rules.inline.anyPunctuation.lastIndex);let i;for(;(r=this.tokenizer.rules.inline.blockSkip.exec(n))!==null;)i=r[2]?r[2].length:0,n=n.slice(0,r.index+i)+"["+"a".repeat(r[0].length-i-2)+"]"+n.slice(this.tokenizer.rules.inline.blockSkip.lastIndex);n=this.options.hooks?.emStrongMask?.call({lexer:this},n)??n;let s=!1,a="";for(;e;){s||(a=""),s=!1;let o;if(this.options.extensions?.inline?.some(p=>(o=p.call({lexer:this},e,t))?(e=e.substring(o.raw.length),t.push(o),!0):!1))continue;if(o=this.tokenizer.escape(e)){e=e.substring(o.raw.length),t.push(o);continue}if(o=this.tokenizer.tag(e)){e=e.substring(o.raw.length),t.push(o);continue}if(o=this.tokenizer.link(e)){e=e.substring(o.raw.length),t.push(o);continue}if(o=this.tokenizer.reflink(e,this.tokens.links)){e=e.substring(o.raw.length);let p=t.at(-1);o.type==="text"&&p?.type==="text"?(p.raw+=o.raw,p.text+=o.text):t.push(o);continue}if(o=this.tokenizer.emStrong(e,n,a)){e=e.substring(o.raw.length),t.push(o);continue}if(o=this.tokenizer.codespan(e)){e=e.substring(o.raw.length),t.push(o);continue}if(o=this.tokenizer.br(e)){e=e.substring(o.raw.length),t.push(o);continue}if(o=this.tokenizer.del(e,n,a)){e=e.substring(o.raw.length),t.push(o);continue}if(o=this.tokenizer.autolink(e)){e=e.substring(o.raw.length),t.push(o);continue}if(!this.state.inLink&&(o=this.tokenizer.url(e))){e=e.substring(o.raw.length),t.push(o);continue}let u=e;if(this.options.extensions?.startInline){let p=1/0,c=e.slice(1),d;this.options.extensions.startInline.forEach(h=>{d=h.call({lexer:this},c),typeof d=="number"&&d>=0&&(p=Math.min(p,d))}),p<1/0&&p>=0&&(u=e.substring(0,p+1))}if(o=this.tokenizer.inlineText(u)){e=e.substring(o.raw.length),o.raw.slice(-1)!=="_"&&(a=o.raw.slice(-1)),s=!0;let p=t.at(-1);p?.type==="text"?(p.raw+=o.raw,p.text+=o.text):t.push(o);continue}if(e){let p="Infinite loop on byte: "+e.charCodeAt(0);if(this.options.silent){console.error(p);break}else throw new Error(p)}}return t}};var y=class{options;parser;constructor(e){this.options=e||R}space(e){return""}code({text:e,lang:t,escaped:n}){let r=(t||"").match(m.notSpaceStart)?.[0],i=e.replace(m.endingNewline,"")+`
+`;return r?'<pre><code class="language-'+T(r)+'">'+(n?i:T(i,!0))+`</code></pre>
+`:"<pre><code>"+(n?i:T(i,!0))+`</code></pre>
+`}blockquote({tokens:e}){return`<blockquote>
+${this.parser.parse(e)}</blockquote>
+`}html({text:e}){return e}def(e){return""}heading({tokens:e,depth:t}){return`<h${t}>${this.parser.parseInline(e)}</h${t}>
+`}hr(e){return`<hr>
+`}list(e){let t=e.ordered,n=e.start,r="";for(let a=0;a<e.items.length;a++){let o=e.items[a];r+=this.listitem(o)}let i=t?"ol":"ul",s=t&&n!==1?' start="'+n+'"':"";return"<"+i+s+`>
+`+r+"</"+i+`>
+`}listitem(e){return`<li>${this.parser.parse(e.tokens)}</li>
+`}checkbox({checked:e}){return"<input "+(e?'checked="" ':"")+'disabled="" type="checkbox"> '}paragraph({tokens:e}){return`<p>${this.parser.parseInline(e)}</p>
+`}table(e){let t="",n="";for(let i=0;i<e.header.length;i++)n+=this.tablecell(e.header[i]);t+=this.tablerow({text:n});let r="";for(let i=0;i<e.rows.length;i++){let s=e.rows[i];n="";for(let a=0;a<s.length;a++)n+=this.tablecell(s[a]);r+=this.tablerow({text:n})}return r&&(r=`<tbody>${r}</tbody>`),`<table>
+<thead>
+`+t+`</thead>
+`+r+`</table>
+`}tablerow({text:e}){return`<tr>
+${e}</tr>
+`}tablecell(e){let t=this.parser.parseInline(e.tokens),n=e.header?"th":"td";return(e.align?`<${n} align="${e.align}">`:`<${n}>`)+t+`</${n}>
+`}strong({tokens:e}){return`<strong>${this.parser.parseInline(e)}</strong>`}em({tokens:e}){return`<em>${this.parser.parseInline(e)}</em>`}codespan({text:e}){return`<code>${T(e,!0)}</code>`}br(e){return"<br>"}del({tokens:e}){return`<del>${this.parser.parseInline(e)}</del>`}link({href:e,title:t,tokens:n}){let r=this.parser.parseInline(n),i=V(e);if(i===null)return r;e=i;let s='<a href="'+e+'"';return t&&(s+=' title="'+T(t)+'"'),s+=">"+r+"</a>",s}image({href:e,title:t,text:n,tokens:r}){r&&(n=this.parser.parseInline(r,this.parser.textRenderer));let i=V(e);if(i===null)return T(n);e=i;let s=`<img src="${e}" alt="${T(n)}"`;return t&&(s+=` title="${T(t)}"`),s+=">",s}text(e){return"tokens"in e&&e.tokens?this.parser.parseInline(e.tokens):"escaped"in e&&e.escaped?e.text:T(e.text)}};var S=class{strong({text:e}){return e}em({text:e}){return e}codespan({text:e}){return e}del({text:e}){return e}html({text:e}){return e}text({text:e}){return e}link({text:e}){return""+e}image({text:e}){return""+e}br(){return""}checkbox({raw:e}){return e}};var b=class l{options;renderer;textRenderer;constructor(e){this.options=e||R,this.options.renderer=this.options.renderer||new y,this.renderer=this.options.renderer,this.renderer.options=this.options,this.renderer.parser=this,this.textRenderer=new S}static parse(e,t){return new l(t).parse(e)}static parseInline(e,t){return new l(t).parseInline(e)}parse(e){this.renderer.parser=this;let t="";for(let n=0;n<e.length;n++){let r=e[n];if(this.options.extensions?.renderers?.[r.type]){let s=r,a=this.options.extensions.renderers[s.type].call({parser:this},s);if(a!==!1||!["space","hr","heading","code","table","blockquote","list","html","def","paragraph","text"].includes(s.type)){t+=a||"";continue}}let i=r;switch(i.type){case"space":{t+=this.renderer.space(i);break}case"hr":{t+=this.renderer.hr(i);break}case"heading":{t+=this.renderer.heading(i);break}case"code":{t+=this.renderer.code(i);break}case"table":{t+=this.renderer.table(i);break}case"blockquote":{t+=this.renderer.blockquote(i);break}case"list":{t+=this.renderer.list(i);break}case"checkbox":{t+=this.renderer.checkbox(i);break}case"html":{t+=this.renderer.html(i);break}case"def":{t+=this.renderer.def(i);break}case"paragraph":{t+=this.renderer.paragraph(i);break}case"text":{t+=this.renderer.text(i);break}default:{let s='Token with "'+i.type+'" type was not found.';if(this.options.silent)return console.error(s),"";throw new Error(s)}}}return t}parseInline(e,t=this.renderer){this.renderer.parser=this;let n="";for(let r=0;r<e.length;r++){let i=e[r];if(this.options.extensions?.renderers?.[i.type]){let a=this.options.extensions.renderers[i.type].call({parser:this},i);if(a!==!1||!["escape","html","link","image","strong","em","codespan","br","del","text"].includes(i.type)){n+=a||"";continue}}let s=i;switch(s.type){case"escape":{n+=t.text(s);break}case"html":{n+=t.html(s);break}case"link":{n+=t.link(s);break}case"image":{n+=t.image(s);break}case"checkbox":{n+=t.checkbox(s);break}case"strong":{n+=t.strong(s);break}case"em":{n+=t.em(s);break}case"codespan":{n+=t.codespan(s);break}case"br":{n+=t.br(s);break}case"del":{n+=t.del(s);break}case"text":{n+=t.text(s);break}default:{let a='Token with "'+s.type+'" type was not found.';if(this.options.silent)return console.error(a),"";throw new Error(a)}}}return n}};var P=class{options;block;constructor(e){this.options=e||R}static passThroughHooks=new Set(["preprocess","postprocess","processAllTokens","emStrongMask"]);static passThroughHooksRespectAsync=new Set(["preprocess","postprocess","processAllTokens"]);preprocess(e){return e}postprocess(e){return e}processAllTokens(e){return e}emStrongMask(e){return e}provideLexer(e=this.block){return e?x.lex:x.lexInline}provideParser(e=this.block){return e?b.parse:b.parseInline}};var A=class{defaults=_();options=this.setOptions;parse=this.parseMarkdown(!0);parseInline=this.parseMarkdown(!1);Parser=b;Renderer=y;TextRenderer=S;Lexer=x;Tokenizer=w;Hooks=P;constructor(...e){this.use(...e)}walkTokens(e,t){let n=[];for(let r of e)switch(n=n.concat(t.call(this,r)),r.type){case"table":{let i=r;for(let s of i.header)n=n.concat(this.walkTokens(s.tokens,t));for(let s of i.rows)for(let a of s)n=n.concat(this.walkTokens(a.tokens,t));break}case"list":{let i=r;n=n.concat(this.walkTokens(i.items,t));break}default:{let i=r;this.defaults.extensions?.childTokens?.[i.type]?this.defaults.extensions.childTokens[i.type].forEach(s=>{let a=i[s].flat(1/0);n=n.concat(this.walkTokens(a,t))}):i.tokens&&(n=n.concat(this.walkTokens(i.tokens,t)))}}return n}use(...e){let t=this.defaults.extensions||{renderers:{},childTokens:{}};return e.forEach(n=>{let r={...n};if(r.async=this.defaults.async||r.async||!1,n.extensions&&(n.extensions.forEach(i=>{if(!i.name)throw new Error("extension name required");if("renderer"in i){let s=t.renderers[i.name];s?t.renderers[i.name]=function(...a){let o=i.renderer.apply(this,a);return o===!1&&(o=s.apply(this,a)),o}:t.renderers[i.name]=i.renderer}if("tokenizer"in i){if(!i.level||i.level!=="block"&&i.level!=="inline")throw new Error("extension level must be 'block' or 'inline'");let s=t[i.level];s?s.unshift(i.tokenizer):t[i.level]=[i.tokenizer],i.start&&(i.level==="block"?t.startBlock?t.startBlock.push(i.start):t.startBlock=[i.start]:i.level==="inline"&&(t.startInline?t.startInline.push(i.start):t.startInline=[i.start]))}"childTokens"in i&&i.childTokens&&(t.childTokens[i.name]=i.childTokens)}),r.extensions=t),n.renderer){let i=this.defaults.renderer||new y(this.defaults);for(let s in n.renderer){if(!(s in i))throw new Error(`renderer '${s}' does not exist`);if(["options","parser"].includes(s))continue;let a=s,o=n.renderer[a],u=i[a];i[a]=(...p)=>{let c=o.apply(i,p);return c===!1&&(c=u.apply(i,p)),c||""}}r.renderer=i}if(n.tokenizer){let i=this.defaults.tokenizer||new w(this.defaults);for(let s in n.tokenizer){if(!(s in i))throw new Error(`tokenizer '${s}' does not exist`);if(["options","rules","lexer"].includes(s))continue;let a=s,o=n.tokenizer[a],u=i[a];i[a]=(...p)=>{let c=o.apply(i,p);return c===!1&&(c=u.apply(i,p)),c}}r.tokenizer=i}if(n.hooks){let i=this.defaults.hooks||new P;for(let s in n.hooks){if(!(s in i))throw new Error(`hook '${s}' does not exist`);if(["options","block"].includes(s))continue;let a=s,o=n.hooks[a],u=i[a];P.passThroughHooks.has(s)?i[a]=p=>{if(this.defaults.async&&P.passThroughHooksRespectAsync.has(s))return(async()=>{let d=await o.call(i,p);return u.call(i,d)})();let c=o.call(i,p);return u.call(i,c)}:i[a]=(...p)=>{if(this.defaults.async)return(async()=>{let d=await o.apply(i,p);return d===!1&&(d=await u.apply(i,p)),d})();let c=o.apply(i,p);return c===!1&&(c=u.apply(i,p)),c}}r.hooks=i}if(n.walkTokens){let i=this.defaults.walkTokens,s=n.walkTokens;r.walkTokens=function(a){let o=[];return o.push(s.call(this,a)),i&&(o=o.concat(i.call(this,a))),o}}this.defaults={...this.defaults,...r}}),this}setOptions(e){return this.defaults={...this.defaults,...e},this}lexer(e,t){return x.lex(e,t??this.defaults)}parser(e,t){return b.parse(e,t??this.defaults)}parseMarkdown(e){return(n,r)=>{let i={...r},s={...this.defaults,...i},a=this.onError(!!s.silent,!!s.async);if(this.defaults.async===!0&&i.async===!1)return a(new Error("marked(): The async option was set to true by an extension. Remove async: false from the parse options object to return a Promise."));if(typeof n>"u"||n===null)return a(new Error("marked(): input parameter is undefined or null"));if(typeof n!="string")return a(new Error("marked(): input parameter is of type "+Object.prototype.toString.call(n)+", string expected"));if(s.hooks&&(s.hooks.options=s,s.hooks.block=e),s.async)return(async()=>{let o=s.hooks?await s.hooks.preprocess(n):n,p=await(s.hooks?await s.hooks.provideLexer(e):e?x.lex:x.lexInline)(o,s),c=s.hooks?await s.hooks.processAllTokens(p):p;s.walkTokens&&await Promise.all(this.walkTokens(c,s.walkTokens));let h=await(s.hooks?await s.hooks.provideParser(e):e?b.parse:b.parseInline)(c,s);return s.hooks?await s.hooks.postprocess(h):h})().catch(a);try{s.hooks&&(n=s.hooks.preprocess(n));let u=(s.hooks?s.hooks.provideLexer(e):e?x.lex:x.lexInline)(n,s);s.hooks&&(u=s.hooks.processAllTokens(u)),s.walkTokens&&this.walkTokens(u,s.walkTokens);let c=(s.hooks?s.hooks.provideParser(e):e?b.parse:b.parseInline)(u,s);return s.hooks&&(c=s.hooks.postprocess(c)),c}catch(o){return a(o)}}}onError(e,t){return n=>{if(n.message+=`
+Please report this to https://github.com/markedjs/marked.`,e){let r="<p>An error occurred:</p><pre>"+T(n.message+"",!0)+"</pre>";return t?Promise.resolve(r):r}if(t)return Promise.reject(n);throw n}}};var M=new A;function g(l,e){return M.parse(l,e)}g.options=g.setOptions=function(l){return M.setOptions(l),g.defaults=M.defaults,N(g.defaults),g};g.getDefaults=_;g.defaults=R;g.use=function(...l){return M.use(...l),g.defaults=M.defaults,N(g.defaults),g};g.walkTokens=function(l,e){return M.walkTokens(l,e)};g.parseInline=M.parseInline;g.Parser=b;g.parser=b.parse;g.Renderer=y;g.TextRenderer=S;g.Lexer=x;g.lexer=x.lex;g.Tokenizer=w;g.Hooks=P;g.parse=g;var pt=g.options,ct=g.setOptions,ht=g.use,kt=g.walkTokens,dt=g.parseInline,gt=g,ft=b.parse,mt=x.lex;
+
+if(__exports != exports)module.exports = exports;return module.exports}));
+//# sourceMappingURL=marked.umd.js.map
+
+</script>
+<script>
+/* Reconstruct Markdown output into a small HTML allowlist. No user-authored
+ * scripts, styles, event handlers, forms, SVG, or arbitrary app IDs survive. */
+function sanitizeMarkdownHtml(html) {
+  const template = document.createElement('template');
+  template.innerHTML = html;
+  const output = document.createElement('div');
+  const allowed = new Set('A P BR HR H1 H2 H3 H4 H5 H6 STRONG B EM I DEL S SUB SUP MARK PRE CODE BLOCKQUOTE UL OL LI TABLE THEAD TBODY TFOOT TR TH TD DIV SPAN IMG INPUT DETAILS SUMMARY KBD'.split(' '));
+  const forbidden = new Set('SCRIPT STYLE IFRAME OBJECT EMBED FORM SVG MATH TEMPLATE NOSCRIPT META LINK BASE HEAD'.split(' '));
+  function safeURL(value, image) {
+    value = value?.trim();
+    if (!value || /[\u0000-\u0020\u007f]/.test(value)) return false;
+    if (image && /^data:image\/(png|jpeg|gif|webp);base64,[a-z0-9+/=]+$/i.test(value)) return true;
+    return /^(https?:|mailto:)/i.test(value) ||
+      (!/^[a-z][a-z0-9+.-]*:/i.test(value) && !value.includes('\\'));
+  }
+  function copy(source, target) {
+    for (const child of source.childNodes) {
+      if (child.nodeType === Node.TEXT_NODE) { target.append(document.createTextNode(child.data)); continue; }
+      if (child.nodeType !== Node.ELEMENT_NODE || child.namespaceURI !== 'http://www.w3.org/1999/xhtml' || forbidden.has(child.tagName)) continue;
+      if (!allowed.has(child.tagName)) { copy(child, target); continue; }
+      if (child.tagName === 'INPUT' && child.getAttribute('type') !== 'checkbox') continue;
+      const el = document.createElement(child.tagName.toLowerCase());
+      const classes = [...child.classList].filter(c => /^(language-[\w+#.-]+|lang-[\w+#.-]+|footnote-ref|footnote-item|footnote-back|footnotes|page-break|task-list-item|task-list)$/.test(c));
+      if (classes.length) el.className = classes.join(' ');
+      for (const attr of ['title', 'alt']) if (child.hasAttribute(attr)) el.setAttribute(attr, child.getAttribute(attr));
+      if (/^fn(?:ref)?-[\w-]+$/.test(child.id)) el.id = child.id;
+      if (child.tagName === 'A' && safeURL(child.getAttribute('href'), false)) el.setAttribute('href', child.getAttribute('href'));
+      if (child.tagName === 'IMG' && safeURL(child.getAttribute('src'), true)) el.setAttribute('src', child.getAttribute('src'));
+      if (child.tagName === 'OL' && /^\d+$/.test(child.getAttribute('start') || '')) el.setAttribute('start', child.getAttribute('start'));
+      if (['TH','TD'].includes(child.tagName) && /^(left|center|right)$/.test(child.getAttribute('align') || '')) el.setAttribute('align', child.getAttribute('align'));
+      if (child.tagName === 'INPUT') { el.type = 'checkbox'; el.disabled = true; if (child.hasAttribute('checked')) el.setAttribute('checked', ''); }
+      if (el.classList.contains('page-break')) el.dataset.pagebreak = 'true';
+      copy(child, el); target.append(el);
+    }
+  }
+  copy(template.content, output);
+  return output.innerHTML;
+}
+
+</script>
 
 <!-- Mermaid for Diagram Rendering -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.0/mermaid.min.js"></script>
 
-<!-- html2pdf for Direct Client-Side PDF Generation -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
 <style>
   /* ============================================================
@@ -1383,6 +1539,7 @@
     flex-shrink: 0;
     font-size: 0.74rem;
     user-select: none;
+    overflow-x: auto;
     transition: background-color 0.2s ease, border-color 0.2s ease;
   }
 
@@ -1996,40 +2153,241 @@
     }
   }
 
-  /* html2pdf captures the source while it is in the viewport instead of off-screen. */
-  body.exporting-pdf{
-    overflow:visible!important;
-    height:auto!important;
-    background:var(--desk)!important;
-  }
-  body.exporting-pdf>header,
-  body.exporting-pdf>.toolbar,
-  body.exporting-pdf>.workspace,
-  body.exporting-pdf>.modal-overlay{
-    display:none!important;
-  }
-  body.exporting-pdf>.toast{
-    display:flex!important;
-    z-index:999999!important;
-  }
-  body.exporting-pdf>.pdf-export-source{
-    display:block!important;
-    position:absolute!important;
-    left:0!important;
-    top:0!important;
-    margin:0!important;
-    padding:0!important;
-    overflow:visible!important;
-    z-index:1!important;
-  }
-  body.exporting-pdf .pdf-export-source .pdf-page{
-    transform:none!important;
-    box-shadow:none!important;
-    border-radius:0!important;
-    margin:0!important;
-  }
+</style>
+<style>
+/* Compact desktop workspace, with secondary note management in a dialog. */
+.header-left { flex:1 1 auto; gap:9px; }
+.header-filename-wrap { min-width:112px; width:300px; max-width:300px; }
+.filename-input { min-width:0; }
+.header-left .stats { display:none; }
+#notes-dialog { width:min(540px,calc(100vw - 40px)); max-height:80vh; margin:auto; padding:20px; background:var(--surface); color:var(--text); border:1px solid var(--border-strong); border-radius:12px; box-shadow:var(--shadow-lg); }
+#notes-dialog::backdrop { background:rgba(0,0,0,.35); }
+.notes-top,.notes-controls,.notes-bottom { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px; }
+.notes-top h2 { font-size:1.12rem; }
+#note-search { min-width:0; flex:1; padding:8px 10px; border:1px solid var(--border-strong); border-radius:7px; background:var(--surface2); color:var(--text); font:inherit; }
+#notes-list { overflow:auto; max-height:48vh; min-height:65px; padding-bottom:8px; }
+.note-row { display:flex; align-items:center; gap:8px; border-bottom:1px solid var(--border); padding:6px 0; }
+.note-open { flex:1; min-width:0; text-align:left; background:transparent; color:var(--text); border:0; padding:10px; cursor:pointer; border-radius:6px; }
+.note-open:hover,.note-open.current { background:var(--accent-soft); }
+.note-open strong,.note-open small { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.note-open small,.notes-hint { color:var(--text-muted); font-size:.75rem; }
+.notes-bottom { margin:12px 0 8px; }
+.pdf-page,.pdf-measure-stage { --preview-bg:#fff; --preview-text:#222; --preview-heading:#111; --preview-muted:#5e5e5e; --preview-border:#ddd; --preview-code-bg:#f6f6f6; --preview-code-border:#ddd; --preview-inline-code-bg:#eee; --preview-inline-code-text:#873d36; --preview-table-header-bg:#f3f3f3; --preview-table-stripe-bg:#fafafa; --preview-callout-bg:#f7f7f7; --preview-accent:#355a86; --preview-blockquote-bg:#f7f7f7; --preview-mark-bg:#fff1ad; --preview-mark-text:#222; }
+.pdf-page { background:white; color:#222; }
+.pdf-page-content,.pdf-measure-stage { line-height:1.75; overflow-wrap:anywhere; }
+.pdf-page-header > span:first-child { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:75%; }
+.math-block { display:block; }
+@media (max-width:1450px) { .topbar-actions .hlabel { display:none; } .topbar-actions .primary .hlabel { display:inline; } .header-filename-wrap { max-width:300px; } }
+@media (max-width:1280px) { .header-filename-wrap { max-width:230px; } }
+@media (max-width:1120px) { .header-left .logo-name { display:none; } .save-status { display:none; } .header-filename-wrap { min-width:100px; max-width:180px; } }
+@media print { #notes-dialog { display:none!important; } body.printing-pdf .pdf-page-content.md-content { font-size:var(--print-font-size,14px)!important; } }
 
 </style>
+<script>
+/* Local note library. The previous single-document draft is migrated on first use. */
+const NOTE_KEY = 'markdraft_notes_v1';
+let notes = [], activeNoteId = null, storageConflict = false;
+let storageMode = 'local', storageReady = false, restoredPreferences = {};
+let lastLocalRaw = null, lastDbRevision = null, dbPromise, dbWrites = Promise.resolve(), dbCorrupt = false;
+
+function openNotesDB() {
+  if (dbPromise) return dbPromise;
+  dbPromise = new Promise((resolve, reject) => {
+    let request;
+    try { request = indexedDB.open('MarkDraftNotes', 1); } catch (error) { reject(error); return; }
+    const timer = setTimeout(() => reject(new Error('Storage database unavailable')), 1800);
+    request.onupgradeneeded = () => { if (!request.result.objectStoreNames.contains('state')) request.result.createObjectStore('state'); };
+    request.onsuccess = () => { clearTimeout(timer); resolve(request.result); };
+    request.onerror = () => { clearTimeout(timer); reject(request.error); };
+    request.onblocked = () => { clearTimeout(timer); reject(new Error('Storage database blocked by another tab')); };
+  });
+  // Retry after a transient database error instead of caching failure forever.
+  dbPromise.catch(() => { dbPromise = null; });
+  return dbPromise;
+}
+async function readNotesDB() {
+  const db = await openNotesDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction('state', 'readonly');
+    const request = tx.objectStore('state').get(NOTE_KEY);
+    request.onsuccess = () => resolve(request.result || null);
+    request.onerror = () => reject(request.error);
+    tx.onabort = () => reject(tx.error || new Error('Storage read aborted'));
+  });
+}
+async function writeNotesDB(record) {
+  if (dbCorrupt) throw new Error('Existing database record is unreadable and will not be overwritten');
+  const db = await openNotesDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction('state', 'readwrite');
+    const store = tx.objectStore('state');
+    const request = store.get(NOTE_KEY);
+    request.onsuccess = () => {
+      if ((request.result?.revision || null) !== lastDbRevision) {
+        storageConflict = true;
+        tx.abort(); return;
+      }
+      store.put(record, NOTE_KEY);
+    };
+    tx.oncomplete = () => { lastDbRevision = record.revision; resolve('indexeddb'); };
+    tx.onerror = () => reject(tx.error || new Error('Database save failed'));
+    tx.onabort = () => reject(new Error(storageConflict ? 'Notes changed in another tab' : 'Database save aborted'));
+  });
+}
+
+function noteId() { return globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`; }
+function updateActiveNote() {
+  let current = notes.find(n => n.id === activeNoteId);
+  if (!current) { current = {id: noteId(), title:'Untitled', text:'', updated:Date.now()}; notes.push(current); activeNoteId = current.id; }
+  const title = filenameInput.value.trim() || 'Untitled';
+  if (current.title !== title || current.text !== editor.value) {
+    current.title = title; current.text = editor.value; current.updated = Date.now();
+  }
+  return current;
+}
+function saveNotes(preferences = {}) {
+  updateActiveNote();
+  if (storageConflict) throw new Error('Notes updated elsewhere');
+  // Snapshot immediately so queued async writes cannot observe later edits.
+  const record = JSON.parse(JSON.stringify({version:1, activeNoteId, notes, preferences, savedAt:Date.now(), revision:noteId()}));
+  const raw = JSON.stringify(record);
+  if (storageMode === 'local') {
+    try {
+      if (localStorage.getItem(NOTE_KEY) !== lastLocalRaw) { storageConflict = true; throw new Error('Notes changed in another tab'); }
+      localStorage.setItem(NOTE_KEY, raw);
+      lastLocalRaw = raw;
+      return 'local';
+    } catch (error) {
+      if (storageConflict) throw error;
+      storageMode = 'indexeddb';
+    }
+  }
+  // IndexedDB provides persistent storage if localStorage is blocked or full.
+  dbWrites = dbWrites.catch(() => {}).then(() => {
+    if (storageConflict) throw new Error('Notes updated elsewhere');
+    return writeNotesDB(record);
+  });
+  return dbWrites;
+}
+function validNotes(data) {
+  if (data?.version !== 1 || !Array.isArray(data.notes) || !data.notes.every(n => typeof n.id === 'string' && typeof n.title === 'string' && typeof n.text === 'string' && Number.isFinite(n.updated))) throw new Error('Invalid note backup');
+  return data.notes;
+}
+async function restoreNotes() {
+  let localRecord = null, dbRecord = null, localInvalid = false;
+  try {
+    lastLocalRaw = localStorage.getItem(NOTE_KEY);
+    if (lastLocalRaw) { localRecord = JSON.parse(lastLocalRaw); validNotes(localRecord); }
+  } catch (error) { localInvalid = !!lastLocalRaw; localRecord = null; storageMode = 'indexeddb'; }
+  try {
+    dbRecord = await readNotesDB();
+    if (dbRecord) { validNotes(dbRecord); lastDbRevision = dbRecord.revision || null; }
+  } catch (error) { dbCorrupt = !!dbRecord; dbRecord = null; }
+  const stamp = record => record?.savedAt || Math.max(0, ...(record?.notes || []).map(n => n.updated));
+  const record = dbRecord && (!localRecord || stamp(dbRecord) >= stamp(localRecord)) ? dbRecord : localRecord;
+  if (record) {
+    if (record === dbRecord) storageMode = 'indexeddb';
+    notes = record.notes; activeNoteId = record.activeNoteId;
+    restoredPreferences = record.preferences || {};
+  } else if (!localInvalid) {
+    try {
+      const content = localStorage.getItem('markdraft_content');
+      if (content !== null) { const note={id:noteId(),title:localStorage.getItem('markdraft_filename') || 'Untitled',text:content,updated:Date.now()}; notes.push(note); activeNoteId=note.id; }
+    } catch (error) { /* Fresh note; the fallback database may still work. */ }
+  } else showToast('Old note data is unreadable; it will not be overwritten.');
+  const current = notes.find(n => n.id === activeNoteId) || notes[0];
+  if (current) { activeNoteId=current.id; editor.value=current.text; filenameInput.value=current.title; lastSavedText=current.text; document.title=`${current.title} - MarkDraft`; return true; }
+  updateActiveNote(); return false;
+}
+window.addEventListener('storage', e => {
+  if (e.key === NOTE_KEY || e.key === null) {
+    storageConflict=true; saveStatusEl.textContent='Conflict'; saveStatusEl.classList.add('unsaved');
+    showToast('Notes changed in another tab. Back up before reloading.');
+  }
+});
+
+function openNotes() {
+  if (!storageReady) return;
+  updateActiveNote(); document.getElementById('notes-dialog').showModal(); document.getElementById('note-search').value=''; renderNotesList();
+}
+function closeNotes() { const dialog=document.getElementById('notes-dialog'); if(dialog.open) dialog.close(); }
+function renderNotesList() {
+  const query=document.getElementById('note-search').value.trim().toLowerCase();
+  const list=document.getElementById('notes-list'); list.replaceChildren();
+  const items=[...notes].sort((a,b)=>b.updated-a.updated).filter(n=>(n.title+'\n'+n.text).toLowerCase().includes(query));
+  if (!items.length) { list.textContent='No matching notes.'; return; }
+  for (const note of items) {
+    const row=document.createElement('div'); row.className='note-row';
+    const open=document.createElement('button'); open.className='note-open'+(note.id===activeNoteId?' current':'');
+    const title=document.createElement('strong'); title.textContent=note.title;
+    const detail=document.createElement('small'); detail.textContent=note.text.trim().replace(/\s+/g,' ').slice(0,95)||'Empty note';
+    open.append(title,detail); open.onclick=()=>switchNote(note.id);
+    const del=document.createElement('button'); del.className='header-btn danger'; del.textContent='Delete'; del.setAttribute('aria-label',`Delete ${note.title}`); del.onclick=()=>deleteNote(note.id);
+    row.append(open,del); list.append(row);
+  }
+}
+function loadNote(note) {
+  clearTimeout(typingHistoryTimer); clearTimeout(debounceTimer); clearTimeout(pdfSnapshotTimer);
+  activeNoteId=note.id; editor.value=note.text; filenameInput.value=note.title; document.title=`${note.title} - MarkDraft`;
+  undoStack=[]; redoStack=[]; typingHistorySelection=null; lastSavedText=note.text;
+  editor.setSelectionRange(0,0); editor.scrollTop=0; previewWrapper.scrollTop=0;
+  afterEdit(); persistNow(); closeNotes(); if(currentView==='preview' || currentView==='pdf') setView('split'); editor.focus();
+}
+async function switchNote(id) {
+  const note=notes.find(n=>n.id===id); if(!note) return;
+  if(id===activeNoteId) { closeNotes(); return; }
+  if(await persistNow() || confirm('Local saving is unavailable. Switch anyway? Back up your work first.')) loadNote(note);
+}
+async function newNote(title='Untitled', text='') {
+  if (!storageReady) return false;
+  if(!await persistNow() && !confirm('The current note could not be saved. Create another anyway? Back up first.')) return false;
+  const note={id:noteId(),title,text,updated:Date.now()}; notes.push(note); loadNote(note); return true;
+}
+function deleteNote(id) {
+  const note=notes.find(n=>n.id===id); if(!note || !confirm(`Delete "${note.title}"? This cannot be undone.`)) return;
+  updateActiveNote(); notes=notes.filter(n=>n.id!==id);
+  if(id===activeNoteId) {
+    const next=notes[0] || {id:noteId(),title:'Untitled',text:'',updated:Date.now()}; if(!notes.length) notes.push(next); loadNote(next);
+  } else { persistNow(); renderNotesList(); }
+}
+function backupNotes() {
+  updateActiveNote(); const url=URL.createObjectURL(new Blob([JSON.stringify({version:1,activeNoteId,notes},null,2)],{type:'application/json'}));
+  const a=document.createElement('a'); a.href=url; a.download='markdraft-notes-backup.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(url),1000);
+  showToast('Notes backup downloaded');
+}
+async function restoreBackup(input) {
+  const file=input.files[0]; input.value=''; if(!file) return;
+  try {
+    const incoming=validNotes(JSON.parse(await file.text()));
+    if(!confirm(`Import ${incoming.length} notes? Existing notes will be kept.`)) return;
+    updateActiveNote();
+    for(const note of incoming) {
+      if(notes.some(n=>n.id===note.id && n.text===note.text && n.title===note.title)) continue;
+      notes.push({...note,id:notes.some(n=>n.id===note.id)?noteId():note.id});
+    }
+    const saved=await persistNow(); renderNotesList(); if(saved) showToast('Backup imported');
+  } catch(e) { showToast('Invalid backup file'); }
+}
+async function pasteFromClipboard() {
+  if (!storageReady) return;
+  try {
+    if(currentView==='preview') await setView('split');
+    editor.focus(); const text=await navigator.clipboard.readText(); if(!text){showToast('Clipboard is empty');return;}
+    const wasEmpty=!editor.value.trim();
+    pushHistory(); editor.setRangeText(text,editor.selectionStart,editor.selectionEnd,'end');
+    if(wasEmpty) suggestNoteTitle(text);
+    afterEdit();
+  } catch(e) { editor.focus(); showToast('Paste with Ctrl+V (clipboard permission unavailable)'); }
+}
+function suggestNoteTitle(text) {
+  if (!['', 'untitled', 'document'].includes(filenameInput.value.trim().toLowerCase())) return;
+  const heading=text.match(/^\s{0,3}#{1,6}\s+(.+?)\s*#*\s*$/m);
+  if (!heading) return;
+  filenameInput.value=heading[1].replace(/[*_`]/g,'').trim().slice(0,100) || 'Untitled';
+  handleFilenameInput();
+}
+
+</script>
 </head>
 <body>
 
@@ -2046,7 +2404,7 @@
     <!-- Filename to right side of webapp name -->
     <div class="header-filename-wrap" title="Document filename (click to rename)">
       <svg class="file-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
-      <input type="text" class="filename-input" id="filename" value="document" placeholder="filename" oninput="handleFilenameInput()" spellcheck="false">
+      <input type="text" class="filename-input" id="filename" value="Untitled" placeholder="Note title" aria-label="Note title" oninput="handleFilenameInput()" spellcheck="false">
       <span class="filename-ext">.md</span>
       <span class="save-status" id="save-status">Saved</span>
     </div>
@@ -2067,7 +2425,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
       <span class="vlabel">Preview</span>
     </button>
-    <button class="view-btn" onclick="setView('pdf')" id="btn-pdf" title="Paginated PDF Sheet View for Printing">
+    <button class="view-btn" onclick="setView('pdf')" id="btn-pdf" title="Edit alongside the live paginated PDF preview">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M9 15h6"/></svg>
       <span class="vlabel">PDF</span>
     </button>
@@ -2084,6 +2442,9 @@
       <span class="hlabel">Outline</span>
     </button>
 
+    <button class="header-btn" id="btn-notes" onclick="openNotes()" title="Saved notes" aria-label="Saved notes">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13a2 2 0 0 1 2 2v14H6a2 2 0 0 1-2-2z"/><path d="M4 16h15M8 8h7M8 12h5"/></svg><span>Notes</span>
+    </button>
     <!-- Find in document toggle -->
     <button class="header-btn hide-sm" onclick="togglePreviewSearch()" id="btn-search" title="Find in Document (Ctrl+F)">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
@@ -2161,7 +2522,7 @@
           <span>HTML</span>
           <span class="item-note">.html</span>
         </button>
-        <button class="tb-dropdown-item" onclick="download('pdf')" title="Download PDF file using direct client-side engine">
+        <button class="tb-dropdown-item" onclick="download('pdf')" title="Save as PDF using the print dialog">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M9 15h6"/></svg>
           <span>PDF</span>
           <span class="item-note">.pdf</span>
@@ -2317,6 +2678,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
         <span>Find &amp; Replace</span>
       </button>
+      <button class="btn-ghost" onclick="pasteFromClipboard()" title="Paste Markdown from clipboard">Paste</button>
       <button class="btn-ghost" onclick="triggerFileInput()" title="Open .md or .txt file">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
         <span>Open</span>
@@ -2344,7 +2706,7 @@
     <div class="editor-wrapper" id="editor-wrapper">
       <div class="editor-gutter" id="editor-gutter">1</div>
       <div class="drop-overlay" id="drop-overlay"><span>Drop your .md file here to open</span></div>
-      <textarea id="editor" spellcheck="false" placeholder="Start writing Markdown…&#10;&#10;KaTeX math $E=mc^2$ · code blocks · Mermaid diagrams · GitHub callouts · tables"></textarea>
+      <textarea id="editor" spellcheck="false" placeholder="Paste your ChatGPT Markdown here (Ctrl+V).&#10;&#10;Your notes will appear in the preview."></textarea>
     </div>
   </div>
 
@@ -2357,6 +2719,7 @@
       <span class="dot live-dot"></span>
       <span id="preview-label-text">Live Preview</span>
       <span class="spacer"></span>
+      <button class="btn-ghost" id="preview-mode-toggle" onclick="setView(currentView === 'pdf' ? 'split' : 'pdf')" title="Switch preview layout">PDF preview</button>
       <span id="reading-time-badge" class="rt-badge">~1 min read</span>
     </div>
 
@@ -2383,7 +2746,7 @@
             <rect x="8" y="28" width="28" height="3" rx="1.5" fill="currentColor"/>
             <rect x="8" y="36" width="18" height="3" rx="1.5" fill="currentColor"/>
           </svg>
-          <p>Your live rendered document will appear here.<br>Supports KaTeX Math, Syntax Highlighting &amp; Mermaid.</p>
+          <p>Paste a ChatGPT response to start a study note.<br>Use Print / PDF when you are ready.</p>
         </div>
       </div>
     </div>
@@ -2404,7 +2767,7 @@
 
         <label class="pdf-toolbar-label">
           Margins
-          <select id="pdf-margins" onchange="renderPdfPreview()">
+          <select id="pdf-margins" onchange="document.getElementById('modal-margins').value=this.value; syncPrintSettings()">
             <option value="normal">Normal</option>
             <option value="compact">Compact</option>
             <option value="wide">Wide</option>
@@ -2413,16 +2776,16 @@
 
         <label class="pdf-toolbar-label hide-md">
           Font
-          <input type="range" id="pdf-font-size" min="11" max="18" step="1" value="13" oninput="updatePdfFontSize()">
+          <input type="range" id="pdf-font-size" min="11" max="18" step="1" value="14" oninput="document.getElementById('modal-font-size').value=this.value; syncPrintSettings()">
           <span id="pdf-font-size-label" class="rt-badge">13px</span>
         </label>
 
         <label class="pdf-toolbar-label hide-sm">
           Zoom
           <select id="pdf-zoom-select" onchange="updatePdfZoom()">
-            <option value="0.75">75%</option>
+            <option value="0.75" selected>75%</option>
             <option value="0.9">90%</option>
-            <option value="1" selected>100%</option>
+            <option value="1">100%</option>
             <option value="1.15">115%</option>
             <option value="1.25">125%</option>
           </select>
@@ -2478,31 +2841,22 @@
           <option value="landscape">Landscape</option>
         </select>
       </div>
-      <div class="modal-row"><small style="color:var(--muted)">Margins and font size follow the PDF toolbar controls, so the saved file matches the live preview.</small></div>
-      <div class="modal-row" style="display:none">
-        <label>Page Margin Bounds</label>
+      <div class="modal-row">
+        <label for="modal-margins">Page margins</label>
         <select id="modal-margins" onchange="syncPrintSettings()">
-          <option value="18mm 15mm" selected>Standard Editorial (18mm top/bot, 15mm sides)</option>
-          <option value="10mm 10mm">Compact Minimal (10mm all around)</option>
-          <option value="25mm 20mm">Wide Book Margins (25mm top/bot, 20mm sides)</option>
-          <option value="0mm 0mm">Full Bleed (0mm — digital / PDF only)</option>
-        </select>
-      </div>
-      <div class="modal-row" style="display:none">
-        <label>Printed Body Font Size</label>
-        <select id="modal-font-size" onchange="syncPrintSettings()">
-          <option value="10pt">Compact (10pt)</option>
-          <option value="11pt" selected>Standard Document (11pt)</option>
-          <option value="12pt">Comfortable (12pt)</option>
-          <option value="13pt">Large Print (13pt)</option>
+          <option value="normal" selected>Normal (15 mm)</option>
+          <option value="compact">Compact (10 mm)</option>
+          <option value="wide">Wide (20 mm)</option>
         </select>
       </div>
       <div class="modal-row">
-        <label>Header &amp; Footer in Output</label>
-        <label class="modal-check">
-          <input type="checkbox" id="modal-include-title" checked onchange="syncPrintSettings()">
-          Show Document Title &amp; Date at top of sheets
-        </label>
+        <label for="modal-font-size">Body text size</label>
+        <select id="modal-font-size" onchange="syncPrintSettings()">
+          <option value="11">11 px</option><option value="12">12 px</option><option value="13">13 px</option><option value="14" selected>14 px</option><option value="15">15 px</option><option value="16">16 px</option><option value="17">17 px</option><option value="18">18 px</option>
+        </select>
+      </div>
+      <div class="modal-row">
+        <label>Footer in Output</label>
         <label class="modal-check">
           <input type="checkbox" id="modal-include-pagenum" checked onchange="syncPrintSettings()">
           Show "Page X of Y" numbers at bottom of sheets
@@ -2542,6 +2896,13 @@
   </div>
 </div>
 
+<dialog id="notes-dialog" aria-labelledby="notes-heading">
+  <div class="notes-top"><h2 id="notes-heading">Study notes</h2><button class="header-btn" onclick="closeNotes()" aria-label="Close notes">Close</button></div>
+  <div class="notes-controls"><input id="note-search" type="search" placeholder="Search notes" aria-label="Search notes" oninput="renderNotesList()"><button class="header-btn primary" onclick="newNote()">+ New note</button></div>
+  <div id="notes-list" aria-label="Saved notes"></div>
+  <div class="notes-bottom"><button class="header-btn" onclick="backupNotes()">Back up notes</button><button class="header-btn" onclick="document.getElementById('backup-input').click()">Restore backup</button><input type="file" id="backup-input" accept=".json" hidden onchange="restoreBackup(this)"></div>
+  <p class="notes-hint">Notes are saved in this browser. Download or back up important work.</p>
+</dialog>
 <script>
   // ── CORE APPLICATION STATE ──
   const editor = document.getElementById('editor');
@@ -2569,7 +2930,6 @@
   let previewRenderSeq = 0;
   let pdfRenderSeq = 0;
   let themeRenderSeq = 0;
-  let exportingPdf = false;
   let lastLight = 'warm';
   let lastDark = 'charcoal';
   const mermaidRenderSeqByContainer = new WeakMap();
@@ -2594,12 +2954,7 @@
 
   // Marked v9 no longer invokes Highlight.js through a `highlight` option.
   // Syntax highlighting is applied after Markdown parsing.
-  marked.setOptions({
-    breaks: true,
-    gfm: true,
-    mangle: false,
-    headerIds: false
-  });
+  if (typeof marked !== 'undefined') marked.setOptions({ breaks: true, gfm: true });
 
   // Initialize Mermaid
   if (typeof mermaid !== 'undefined') {
@@ -2615,11 +2970,12 @@
   // ── MARKDOWN & FORMULA COMPILER ──
   function processMarkdownToHtml(rawMd) {
     if (!rawMd) return '';
+    if (typeof marked === 'undefined' || typeof sanitizeMarkdownHtml === 'undefined') return `<pre>${escapeHtml(rawMd)}</pre>`;
 
     // 1. Protect code blocks and inline code
     const codePrefix = createUniquePlaceholderPrefix(rawMd, 'CODE_HOLDER');
     const codeHolders = [];
-    let masked = rawMd.replace(/(```[\s\S]*?```|~~~[\s\S]*?~~~|`[^`\n\r]+`)/g, match => {
+    let masked = rawMd.replace(/(^ {0,3}(`{3,}|~{3,})[^\r\n]*(?:\r?\n|$)[\s\S]*?(?:^ {0,3}\2[~`]*[ \t]*(?=\r?$)|(?![\s\S]))|(`+)(?!`)[^\r\n]*?\3(?!`))/gm, match => {
       const token = `${codePrefix}${codeHolders.length}%%`;
       codeHolders.push({ token, content: match });
       return token;
@@ -2628,44 +2984,51 @@
     // 2. Manual Page Breaks: <!-- pagebreak -->, <!-- page-break -->, \pagebreak
     masked = masked.replace(/(?:<!--\s*page-?break\s*-->|\\pagebreak)/gi, '\n\n<div class="page-break" data-pagebreak="true"><span>Page Break</span></div>\n\n');
 
-    // 3. Extract Block Math: $$...$$ and \[...\] (when containing TeX commands/symbols)
+    // 3. Protect LaTeX before Markdown parsing. ChatGPT's copy action can
+    // produce either one or two backslashes around explicit delimiters.
+    const mathPrefix = createUniquePlaceholderPrefix(rawMd, "MATH").replace(/[^a-zA-Z0-9]/g, "");
     const mathBlocks = [];
-    masked = masked.replace(/\$\$([\s\S]+?)\$\$/g, (match, p1) => {
-      const tex = p1.trim();
-      const id = `%%MATH_BLOCK_${mathBlocks.length}%%`;
-      mathBlocks.push(tex);
+    const mathInlines = [];
+    function storeMath(tex, block) {
+      const list = block ? mathBlocks : mathInlines;
+      const id = `${mathPrefix}${block ? 'BLOCK' : 'INLINE'}${list.length}END`;
+      list.push(tex.trim());
       return id;
-    });
-    masked = masked.replace(/\\\[([\s\S]+?)\\\]/g, (match, p1) => {
-      const tex = p1.trim();
-      if (/\\[a-zA-Z]|[\^_=]/.test(tex)) {
-        const id = `%%MATH_BLOCK_${mathBlocks.length}%%`;
-        mathBlocks.push(tex);
-        return id;
+    }
+    function normalizeClipboardTex(tex, escaped) {
+      if (!escaped) return tex;
+      // Some clipboard formats escape every TeX command. Decode those only
+      // when the command escaping is consistent, retaining genuine row breaks
+      // (e.g. in \begin{aligned} ... \\ ... \end{aligned}).
+      const doubledCommands = /(?<!\\)\\\\[A-Za-z]/.test(tex);
+      const singleCommands = /(?<!\\)\\[A-Za-z]/.test(tex);
+      if (doubledCommands && !singleCommands) {
+        return tex.replace(/\\+/g, run => run.length % 2 === 0 ? run.slice(0, run.length / 2) : run);
       }
-      return match;
+      // ChatGPT also doubles the escapes for literal set braces, underscores,
+      // percent signs, etc., even when commands like \rightarrow are unchanged.
+      return tex.replace(/(?<!\\)\\\\(?=[{}%_#&$])/g, '\\');
+    }
+    const explicitMath = (match, opening, tex, closing, block) =>
+      tex.trim() ? storeMath(normalizeClipboardTex(tex, opening.length === 2 || closing.length === 2), block) : match;
+    masked = masked.replace(/(?<!\\)(\\{1,2})\[([\s\S]+?)(?<!\\)(\\{1,2})\]/g,
+      (match, opening, tex, closing) => explicitMath(match, opening, tex, closing, true));
+    masked = masked.replace(/(?<!\\)(\\{1,2})\(([\s\S]+?)(?<!\\)(\\{1,2})\)/g,
+      (match, opening, tex, closing) => explicitMath(match, opening, tex, closing, false));
+
+    // Dollar-delimited math remains supported alongside the explicit forms.
+    masked = masked.replace(/\$\$([\s\S]+?)\$\$/g, (match, p1) => {
+      return p1.trim() ? storeMath(p1, true) : match;
     });
 
-    // 4. Extract Inline Math: $...$ and \(...\) (when containing TeX commands/symbols)
-    const mathInlines = [];
+    // 4. Extract inline dollar math while avoiding escaped dollars and prices.
     const inlineMathPattern = /\$([^\$\s\n\r](?:[^\$\n\r]*?[^\$\s\n\r\\])?)\$(?!\d)/g;
     masked = masked.replace(inlineMathPattern, (match, p1, offset, whole) => {
       const previous = offset > 0 ? whole[offset - 1] : '';
       if (previous && /[\w\\]/.test(previous)) return match;
       const tex = p1.trim();
       if (/^\d+(?:,\d{3})*(?:\.\d+)?$/.test(tex)) return match;
-      const id = `%%MATH_INLINE_${mathInlines.length}%%`;
-      mathInlines.push(tex);
-      return id;
-    });
-    masked = masked.replace(/\\\(([\s\S]+?)\\\)/g, (match, p1) => {
-      const tex = p1.trim();
-      if (/\\[a-zA-Z]|[\^_=]/.test(tex)) {
-        const id = `%%MATH_INLINE_${mathInlines.length}%%`;
-        mathInlines.push(tex);
-        return id;
-      }
-      return match;
+      return storeMath(tex, false);
     });
 
     // 5. Highlight ==text==
@@ -2676,7 +3039,7 @@
     masked = masked.replace(/(^|[^\^])\^([^\^\s\r\n]+)\^(?!\^)/g, (_, prefix, text) => `${prefix}<sup>${text}</sup>`);
 
     // 7. Footnotes: [^1] and [^1]: Text
-    const footnotes = {};
+    const footnotes = Object.create(null);
     masked = masked.replace(/^\[\^([^\]]+)\]:\s*([^\r\n]+(?:\r?\n(?:[ ]{4}|\t)[^\r\n]+)*)/gm, (_, id, content) => {
       footnotes[id] = content.trim();
       return '';
@@ -2701,10 +3064,12 @@
       usedRefs.set(rawId, { num, safeId, safeRefId, rawId, content: footnotes[rawId] });
     });
 
+    const referenceCounts = new Map();
     masked = masked.replace(/\[\^([^\]]+)\]/g, (match, rawId) => {
       if (usedRefs.has(rawId)) {
         const item = usedRefs.get(rawId);
-        return `<sup class="footnote-ref"><a href="#${item.safeId}" id="${item.safeRefId}">[${item.num}]</a></sup>`;
+        const count=referenceCounts.get(rawId)||0; referenceCounts.set(rawId,count+1);
+        return `<sup class="footnote-ref"><a href="#${item.safeId}" id="${item.safeRefId}${count?"-"+count:""}">[${item.num}]</a></sup>`;
       }
       return match;
     });
@@ -2716,89 +3081,63 @@
 
     // 9. Parse Markdown with Marked, then sanitize before any innerHTML assignment.
     let html = marked.parse(masked);
-    if (typeof DOMPurify !== 'undefined') {
-      html = DOMPurify.sanitize(html, { USE_PROFILES: { html: true }, FORBID_TAGS: ['style', 'form'] });
-    }
-
-    // 10. Render KaTeX Block Math
-    function renderMathBlock(tex) {
-      try {
-        if (typeof katex !== 'undefined') {
-          const rendered = katex.renderToString(tex, {
-            displayMode: true,
-            throwOnError: false,
-            errorColor: '#DC2626',
-            trust: ctx => !ctx.protocol || /^(https?|mailto)$/i.test(ctx.protocol),
-            macros: KATEX_MACROS
-          });
-          return `<div class="math-block">${rendered}</div>`;
-        }
-        return `<div class="math-block">$$${escapeHtml(tex)}$$</div>`;
-      } catch (err) {
-        return `<div class="math-block error">$$${escapeHtml(tex)}$$</div>`;
-      }
-    }
-
-    html = html.replace(/<p>([\s\S]*?)<\/p>/g, (pMatch, inner) => {
-      if (!inner.includes('%%MATH_BLOCK_')) return pMatch;
-      const parts = inner.split(/(%%MATH_BLOCK_\d+%%)/g);
-      return parts.map(part => {
-        const m = part.match(/^%%MATH_BLOCK_(\d+)%%$/);
-        if (m) {
-          const tex = mathBlocks[parseInt(m[1], 10)];
-          return renderMathBlock(tex);
-        }
-        const trimmed = part.trim();
-        return trimmed ? `<p>${part}</p>` : '';
-      }).filter(Boolean).join('\n');
-    });
-
-    html = html.replace(/%%MATH_BLOCK_(\d+)%%/g, (_, i) => {
-      const tex = mathBlocks[parseInt(i, 10)];
-      return renderMathBlock(tex);
-    });
-
-    html = html.replace(/<p>\s*<\/p>/g, '');
-
-    // 11. Render KaTeX Inline Math (with shared macros)
-    html = html.replace(/%%MATH_INLINE_(\d+)%%/g, (_, i) => {
-      const tex = mathInlines[parseInt(i, 10)];
-      try {
-        if (typeof katex !== 'undefined') {
-          const rendered = katex.renderToString(tex, {
-            displayMode: false,
-            throwOnError: false,
-            errorColor: '#DC2626',
-            trust: ctx => !ctx.protocol || /^(https?|mailto)$/i.test(ctx.protocol),
-            macros: KATEX_MACROS
-          });
-          return `<span class="math-inline">${rendered}</span>`;
-        }
-        return `<span class="math-inline">$${escapeHtml(tex)}$</span>`;
-      } catch (err) {
-        return `<span class="math-inline" style="color:var(--red);">$${escapeHtml(tex)}$</span>`;
-      }
-    });
+    html = sanitizeMarkdownHtml(html);
 
     // 12. Append Footnotes Section for referenced footnotes only
     if (usedRefs.size > 0) {
       let fnHtml = '<div class="footnotes"><ol>';
       usedRefs.forEach(item => {
         let parsedFn = (typeof marked.parseInline === 'function') ? marked.parseInline(item.content) : escapeHtml(item.content);
-        if (typeof DOMPurify !== 'undefined') {
-          parsedFn = DOMPurify.sanitize(parsedFn, { USE_PROFILES: { html: true }, FORBID_TAGS: ['style', 'form'] });
-        }
+        parsedFn = sanitizeMarkdownHtml(parsedFn);
         fnHtml += `<li class="footnote-item" id="${item.safeId}">${parsedFn} <a href="#${item.safeRefId}" class="footnote-back" title="Jump back">↩</a></li>`;
       });
       fnHtml += '</ol></div>';
       html += fnHtml;
     }
 
+    // Only replace formulas in text nodes; never inject into link or image attributes.
+    const formulaDoc = document.createElement('div');
+    formulaDoc.innerHTML = html;
+    const formulaPattern = new RegExp(mathPrefix + '(BLOCK|INLINE)(\\d+)END', 'g');
+    const walker = document.createTreeWalker(formulaDoc, NodeFilter.SHOW_TEXT);
+    const texts = [];
+    while (walker.nextNode()) texts.push(walker.currentNode);
+    function formula(kind, index) {
+      const block = kind === 'BLOCK';
+      const tex = (block ? mathBlocks : mathInlines)[index];
+      const el = document.createElement(block ? 'div' : 'span');
+      el.className = block ? 'math-block' : 'math-inline';
+      el.dataset.tex = tex;
+      try {
+        if (typeof katex !== 'undefined') el.innerHTML = katex.renderToString(tex, {displayMode:block, throwOnError:true, trust:false, macros:{...KATEX_MACROS}});
+        else { el.textContent = (block ? '$$' : '$') + tex + (block ? '$$' : '$'); el.title = 'Math typesetting unavailable (KaTeX has not loaded)'; }
+      } catch (e) { el.textContent = tex; el.classList.add('error'); el.title = e.message || 'Invalid LaTeX'; }
+      return el;
+    }
+    for (const node of texts) {
+      if (node.parentElement?.closest('pre, code') || !node.data.includes(mathPrefix)) continue;
+      const matches = [...node.data.matchAll(formulaPattern)];
+      if (!matches.length) continue;
+      if (node.parentElement.tagName === 'P' && node.parentElement.childNodes.length === 1 && matches.length === 1 && matches[0][1] === 'BLOCK' && node.data.trim() === matches[0][0]) {
+        node.parentElement.replaceWith(formula('BLOCK', Number(matches[0][2]))); continue;
+      }
+      const fragment = document.createDocumentFragment(); let offset = 0;
+      for (const m of matches) {
+        fragment.append(node.data.slice(offset,m.index));
+        const el = formula(m[1],Number(m[2]));
+        if (el.tagName === 'DIV') { const span=document.createElement('span'); span.className=el.className; span.dataset.tex=el.dataset.tex; span.title=el.title; span.append(...el.childNodes); fragment.append(span); }
+        else fragment.append(el);
+        offset=m.index+m[0].length;
+      }
+      fragment.append(node.data.slice(offset)); node.replaceWith(fragment);
+    }
+    html = formulaDoc.innerHTML;
+
     return html;
   }
 
   function escapeHtml(str) {
-    return (str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
   // ── POST-PROCESSING ENHANCEMENTS ──
@@ -2815,7 +3154,7 @@
       });
       c.dataset.lang = authored;
       c.dataset.hljsDone = '1';
-      if (!authored || !hljs.getLanguage(authored)) return;
+      if (!authored || typeof hljs === 'undefined' || !hljs.getLanguage(authored)) return;
       try { hljs.highlightElement(c); } catch (e) {}
     });
     processCodeHeaders(container);
@@ -2935,12 +3274,10 @@
 
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(copySuccess).catch(() => {
-            fallbackCopyText(text);
-            copySuccess();
+            if (fallbackCopyText(text)) copySuccess(); else showToast("Clipboard unavailable");
           });
         } else {
-          fallbackCopyText(text);
-          copySuccess();
+          if (fallbackCopyText(text)) copySuccess(); else showToast("Clipboard unavailable");
         }
       };
 
@@ -2956,13 +3293,14 @@
     ta.style.left = '-9999px';
     document.body.appendChild(ta);
     ta.select();
-    try { document.execCommand('copy'); } catch (e) {}
-    document.body.removeChild(ta);
+    let copied=false; try { copied=document.execCommand('copy'); } catch(e) {}
+    document.body.removeChild(ta); return copied;
   }
 
   function processHeadingsAndAnchors(container) {
     const headingEls = container.querySelectorAll('h1, h2, h3, h4, h5, h6');
     const headings = [];
+    const slugCounts=new Map(), destinations=new Map();
 
     headingEls.forEach((h, i) => {
       const text = h.textContent.trim();
@@ -2970,11 +3308,13 @@
 
       const slugBase = text
         .toLowerCase()
-        .replace(/[^\w\s-]/g, '')
+        .replace(/[^\p{L}\p{N}_\s-]/gu, '')
         .replace(/\s+/g, '-')
         .replace(/^-+|-+$/g, '') || 'section';
       const prefix = container === preview ? 'heading-' : 'x-';
-      const slug = `${prefix}${slugBase}-${i}`;
+      const count=slugCounts.get(slugBase)||0; slugCounts.set(slugBase,count+1);
+      const key=slugBase+(count?'-'+count:'');
+      const slug = prefix+key; destinations.set(key,slug);
       h.id = slug;
       h.dataset.headingIndex = String(i);
 
@@ -2995,8 +3335,12 @@
       headings.push({ title: text, id: slug, level, index: i });
     });
 
+    container.querySelectorAll('a[href^="#"]').forEach(a=>{
+      let key=a.getAttribute('href').slice(1); try { key=decodeURIComponent(key); } catch(e) {}
+      if(destinations.has(key)) a.setAttribute('href','#'+destinations.get(key));
+    });
     // Update outline for preview container, or the temporary stage if in PDF view
-    if (container === preview || (currentView === 'pdf' && container.classList.contains('pdf-measure-stage'))) renderOutline(headings);
+    if ((container === preview && currentView !== 'pdf') || (currentView === 'pdf' && container.classList.contains('pdf-measure-stage'))) renderOutline(headings);
   }
 
   async function renderMermaidIn(container, forceLightTheme = false) {
@@ -3093,7 +3437,8 @@
       }
     });
 
-    const checkboxes = container.querySelectorAll('li.task-list-item input[type="checkbox"]');
+    if (container !== preview) return;
+    const checkboxes = container.querySelectorAll('li.task-list-item > input[type="checkbox"], li.task-list-item > p:first-child > input[type="checkbox"]');
     checkboxes.forEach((cb, index) => {
       cb.removeAttribute('disabled');
       cb.addEventListener('change', () => {
@@ -3102,7 +3447,7 @@
         // Mask code blocks so checkboxes in code are never modified
         const codePrefix = createUniquePlaceholderPrefix(val, 'CODE');
         const codeHolders = [];
-        let masked = val.replace(/(```[\s\S]*?```|~~~[\s\S]*?~~~)/g, match => {
+        let masked = val.replace(/(^ {0,3}(`{3,}|~{3,})[^\r\n]*(?:\r?\n|$)[\s\S]*?(?:^ {0,3}\2[~`]*[ \t]*(?=\r?$)|(?![\s\S])))/gm, match => {
           const token = `${codePrefix}${codeHolders.length}%%`;
           codeHolders.push({ token, content: match });
           return token;
@@ -3138,7 +3483,7 @@
           editor.value = masked;
           afterEdit();
           setTimeout(() => {
-            const newCbs = container.querySelectorAll('li.task-list-item input[type="checkbox"]');
+            const newCbs = container.querySelectorAll('li.task-list-item > input[type="checkbox"], li.task-list-item > p:first-child > input[type="checkbox"]');
             if (newCbs[index]) newCbs[index].focus();
           }, 150);
         }
@@ -3179,7 +3524,7 @@
         }
         let target = document.getElementById(item.id);
         if (currentView === 'pdf') {
-          target = document.querySelector(`#pdf-pages h1[data-heading-index="${item.index}"], #pdf-pages h2[data-heading-index="${item.index}"], #pdf-pages h3[data-heading-index="${item.index}"], #pdf-pages h4[data-heading-index="${item.index}"]`) || null;
+          target = document.querySelector(`#pdf-pages h1[data-heading-index="${item.index}"], #pdf-pages h2[data-heading-index="${item.index}"], #pdf-pages h3[data-heading-index="${item.index}"], #pdf-pages h4[data-heading-index="${item.index}"], #pdf-pages h5[data-heading-index="${item.index}"], #pdf-pages h6[data-heading-index="${item.index}"]`) || null;
           if (target) target.scrollIntoView({ behavior: 'auto', block: 'start' });
           return;
         }
@@ -3193,11 +3538,12 @@
   function schedulePdfSnapshot() {
     clearTimeout(pdfSnapshotTimer);
     pdfSnapshotTimer = setTimeout(() => {
-      if (currentView === 'pdf') renderPdfPreview();
+      if (currentView === 'pdf' && !printing) renderPdfPreview();
     }, 400);
   }
 
-  editor.addEventListener('input', () => {
+  editor.addEventListener('input', (event) => {
+    if (event.inputType === 'insertFromPaste' && !lastSavedText.trim()) suggestNoteTitle(editor.value);
     clearTimeout(debounceTimer);
     debounceTimer = setTimeout(() => {
       renderPreview();
@@ -3208,7 +3554,7 @@
     typingHistoryTimer = setTimeout(recordTypingHistory, 650);
 
     updateStats();
-    updateLineNumbers();
+    scheduleUpdateLineNumbers();
     persistState();
     if (currentView === 'pdf') schedulePdfSnapshot();
   });
@@ -3365,7 +3711,7 @@
       if (currentView === 'split') {
         previewWrapper.scrollTop = percentage * (previewWrapper.scrollHeight - previewWrapper.clientHeight);
       } else if (currentView === 'pdf') {
-        const pdfWrap = document.getElementById('pdf-preview-wrapper');
+        const pdfWrap = document.getElementById('pdf-pages');
         pdfWrap.scrollTop = percentage * (pdfWrap.scrollHeight - pdfWrap.clientHeight);
       }
     }
@@ -3383,7 +3729,7 @@
     setTimeout(() => { isPreviewScrolling = false; }, 40);
   });
 
-  const pdfPreviewWrapper = document.getElementById('pdf-preview-wrapper');
+  const pdfPreviewWrapper = document.getElementById('pdf-pages');
   pdfPreviewWrapper.addEventListener('scroll', () => {
     if (Date.now() < syncUntil || isEditorScrolling || currentView !== 'pdf') return;
     isPreviewScrolling = true;
@@ -3456,6 +3802,9 @@
     const normalWrap = document.getElementById('preview-wrapper');
     const pdfWrap = document.getElementById('pdf-preview-wrapper');
     const labelText = document.getElementById('preview-label-text');
+    const previewToggle = document.getElementById('preview-mode-toggle');
+    previewToggle.textContent = mode === 'pdf' ? 'Markdown preview' : 'PDF preview';
+    previewToggle.setAttribute('aria-pressed', String(mode === 'pdf'));
 
     document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
     document.getElementById(`btn-${mode}`).classList.add('active');
@@ -3836,20 +4185,18 @@
 
     // Preview, Print and Save-as-PDF all use the same toolbar metrics so the output matches what you see.
     const baseSpec = PDF_PAGE_SPECS[pageSizeKey] || PDF_PAGE_SPECS.a4;
-    const padMultiplier = liveMargin === 'compact' ? 0.6 : liveMargin === 'wide' ? 1.4 : 1;
-    padH = Math.round(baseSpec.padH * padMultiplier);
-    padV = Math.round(baseSpec.padV * padMultiplier);
+    const marginMm = liveMargin === 'compact' ? 10 : liveMargin === 'wide' ? 20 : 15;
+    padH = padV = Math.round(marginMm * 96 / 25.4);
 
     const orientation = document.getElementById('modal-orientation').value || 'portrait';
     const dims = orientation === 'landscape'
       ? { w: baseSpec.h, h: baseSpec.w }
       : { w: baseSpec.w, h: baseSpec.h };
 
-    const includeTitle = document.getElementById('modal-include-title').checked;
     const includePageNum = document.getElementById('modal-include-pagenum').checked;
 
-    const headerH = padV; // header text (file name/date) intentionally removed
-    const footerH = includePageNum ? 44 + padV : padV;
+    const headerH = padV;
+    const footerH = padV + (includePageNum ? 24 : 0);
     const contentH = Math.max(120, dims.h - headerH - footerH - 28);
     const contentW = Math.max(120, dims.w - padH * 2);
 
@@ -3862,9 +4209,11 @@
     stage.style.pointerEvents = 'none';
     stage.style.width = `${contentW}px`;
     stage.style.fontSize = `${fontSizePx}px`;
+    stage.style.lineHeight = "1.75";
     stage.innerHTML = processMarkdownToHtml(md);
     document.body.appendChild(stage);
-    await enhancePreviewDom(stage, true);
+    if (document.fonts?.ready) await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1000))]);
+    try { await enhancePreviewDom(stage, true); } catch (e) { stage.remove(); throw e; }
 
     // Wait for all images to resolve with a 1500ms safety timeout
     const images = Array.from(stage.querySelectorAll('img'));
@@ -3968,8 +4317,6 @@
 
     const groups = pageGroups.filter(group => group.length);
     const totalPages = groups.length || 1;
-    const docTitle = document.getElementById('filename').value.trim() || 'Document';
-    const nowStr = new Date().toLocaleDateString();
 
     groups.forEach((group, pageIndex) => {
       const pageEl = document.createElement('div');
@@ -3996,7 +4343,7 @@
       footerEl.style.paddingLeft = `${padH}px`;
       footerEl.style.paddingRight = `${padH}px`;
       if (includePageNum) {
-        footerEl.innerHTML = `<span>${escapeHtml(docTitle)}</span><span>Page ${pageIndex + 1} of ${totalPages}</span>`;
+        footerEl.innerHTML = `<span></span><span>Page ${pageIndex + 1} of ${totalPages}</span>`;
       }
       pageEl.appendChild(footerEl);
 
@@ -4168,7 +4515,7 @@
 
   // ── ROBUST UNDO / REDO HISTORY ──
   function recordTypingHistory() {
-    if (editor.value === lastSavedText || isUndoRedoAction) return;
+    if (editor.value === lastSavedText || isUndoRedoAction) { typingHistorySelection = null; return; }
 
     const snapshot = {
       text: lastSavedText,
@@ -4711,6 +5058,7 @@ graph TD
 
   // ── GLOBAL SHORTCUTS ──
   document.addEventListener('keydown', e => {
+    if (document.getElementById('notes-dialog').open) return;
     const isCmd = e.ctrlKey || e.metaKey;
     const target = e.target;
     const isFormControl = /^(INPUT|SELECT|TEXTAREA)$/.test(target.tagName);
@@ -4960,24 +5308,10 @@ graph TD
       return;
     }
 
-    if (editor.value.trim().length > 0) {
-      if (!confirm(`Replace current document with "${file.name}"? Any unsaved edits will be replaced (can be undone with Ctrl+Z).`)) {
-        return;
-      }
-    }
-
     const reader = new FileReader();
-    reader.onload = e => {
-      pushHistory();
-      editor.value = typeof e.target.result === 'string' ? e.target.result : '';
-
+    reader.onload = async e => {
       const baseName = file.name.replace(/\.[^/.]+$/, '') || 'document';
-      filenameInput.value = baseName;
-      document.title = `${baseName} — MarkDraft`;
-
-      afterEdit();
-      editor.focus();
-      showToast(`Loaded ${file.name}`);
+      if (await newNote(baseName, typeof e.target.result === 'string' ? e.target.result : '')) showToast(`Loaded ${file.name} as a new note`);
     };
     reader.onerror = () => showToast('Could not read that file');
     reader.readAsText(file);
@@ -5048,6 +5382,7 @@ graph TD
     saveStatusEl.textContent = 'Unsaved';
     saveStatusEl.classList.add('unsaved');
     schedulePersistState();
+    if (currentView === 'pdf') schedulePdfSnapshot();
   }
 
   // ── EXPORT & DOWNLOAD ──
@@ -5064,7 +5399,8 @@ graph TD
     if (!md.trim()) { showToast('Nothing to save yet!'); return; }
 
     if (type === 'pdf') {
-      await exportPdfFile();
+      showToast('Choose Save as PDF in the print dialog');
+      await printNativePdf();
       return;
     }
 
@@ -5089,21 +5425,25 @@ graph TD
     a.href = url;
     a.download = filename;
     a.click();
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
     showToast(`Saved as ${filename}`);
   }
 
+  let printing = false;
   async function printNativePdf() {
+    if (printing) return;
     if (!editor.value.trim()) {
       showToast('Nothing to print yet!');
       return;
     }
 
+    printing=true; clearTimeout(pdfSnapshotTimer); clearTimeout(pdfFontDebounceTimer);
     clearPreviewSearch();
-    await renderPdfPreview(true);
+    try { await renderPdfPreview(true); } catch(e) { printing=false; showToast("Print preparation failed"); return; }
     document.body.classList.add('printing-pdf');
 
     const cleanup = () => {
+      printing=false;
       document.body.classList.remove('printing-pdf');
       const pagesEl = document.getElementById('pdf-pages');
       if (pagesEl) pagesEl.classList.remove('print-layout');
@@ -5120,30 +5460,18 @@ graph TD
     };
 
     window.addEventListener('afterprint', cleanup, { once: true });
-    requestAnimationFrame(() => window.print());
+    requestAnimationFrame(() => { try { window.print(); } catch(e) { cleanup(); showToast("Print unavailable"); } });
   }
 
+  async function writeClipboard(text) {
+    try { if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(text); return true; } } catch(e) {}
+    return fallbackCopyText(text);
+  }
   async function copyToClipboard(type) {
-    const md = editor.value;
-    if (!md.trim()) { showToast('Nothing to copy!'); return; }
-
-    if (type === 'md') {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(md).then(() => showToast('Markdown copied to clipboard!'));
-      } else {
-        fallbackCopyText(md);
-        showToast('Markdown copied to clipboard!');
-      }
-    } else if (type === 'html') {
-      const cleanHtml = await renderCleanHtml(md);
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(cleanHtml).then(() => showToast('HTML copied to clipboard!'));
-      } else {
-        fallbackCopyText(cleanHtml);
-        showToast('HTML copied to clipboard!');
-      }
-    }
+    const md=editor.value;
+    if (!md.trim()) {showToast('Nothing to copy!');return;}
+    const content=type==='html'?await renderCleanHtml(md):md;
+    showToast(await writeClipboard(content)?'Copied to clipboard':'Clipboard unavailable. Select text and press Ctrl+C.');
   }
 
   async function copyRichText() {
@@ -5162,12 +5490,7 @@ graph TD
       await navigator.clipboard.write([item]);
       showToast('Rich formatted text copied! Paste directly into Word or Docs.');
     } catch (err) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(md).then(() => showToast('Copied raw markdown!'));
-      } else {
-        fallbackCopyText(md);
-        showToast('Copied raw markdown!');
-      }
+      showToast(await writeClipboard(md) ? 'Copied raw Markdown (rich copy unavailable)' : 'Clipboard unavailable');
     }
   }
 
@@ -5306,126 +5629,6 @@ ${bodyHtml}
 </html>`;
   }
 
-  // Direct PDF Export using html2pdf
-  async function exportPdfFile() {
-    if (exportingPdf) return;
-
-    if (!editor.value.trim()) {
-      showToast('Nothing to save yet!');
-      return;
-    }
-    if (typeof html2pdf === 'undefined') {
-      showToast('PDF engine failed to load — check connection');
-      return;
-    }
-
-    exportingPdf = true;
-    document.body.classList.add('exporting-pdf');
-    let source = null;
-
-    // Temporarily ensure light syntax highlighting
-    const wasDark = document.getElementById('hljs-dark-theme')?.disabled === false;
-    document.getElementById('hljs-light-theme').disabled = false;
-    document.getElementById('hljs-dark-theme').disabled = true;
-
-    try {
-      await renderPdfPreview();
-
-      const modalSize = document.getElementById('modal-page-size')?.value || 'A4';
-      const modalOrientation = document.getElementById('modal-orientation')?.value || 'portrait';
-      const normSize = modalSize.toLowerCase();
-      const pageSizeKey = ['a4', 'letter', 'legal', 'a3', 'a5'].includes(normSize) ? normSize : (document.getElementById('pdf-page-size')?.value || 'a4');
-      const baseSpec = PDF_PAGE_SPECS[pageSizeKey] || PDF_PAGE_SPECS.a4;
-      const dims = modalOrientation === 'landscape'
-        ? { w: baseSpec.h, h: baseSpec.w }
-        : { w: baseSpec.w, h: baseSpec.h };
-      const exportW = Math.ceil(dims.w);
-      const exportH = Math.ceil(dims.h);
-      const filename = getFilename('pdf');
-
-      source = document.getElementById('pdf-pages').cloneNode(true);
-      source.removeAttribute('id');
-      source.classList.add('pdf-export-source');
-      source.classList.remove('print-layout');
-      source.style.display = 'block';
-      source.style.gap = '0';
-      source.style.padding = '0';
-      source.style.overflow = 'visible';
-      source.style.position = 'absolute';
-      source.style.left = '0';
-      source.style.top = '0';
-      source.style.pointerEvents = 'none';
-      source.style.transform = 'none';
-      source.style.setProperty('--pdf-zoom', '1');
-      source.style.setProperty('--pdf-page-h', `${dims.h}px`);
-      source.style.setProperty('--pdf-page-w', `${dims.w}px`);
-      source.style.setProperty('--preview-bg', '#ffffff');
-      source.style.setProperty('--preview-text', '#111111');
-      source.style.setProperty('--preview-heading', '#000000');
-      source.style.setProperty('--preview-muted', '#555555');
-      source.style.setProperty('--preview-border', '#dddddd');
-      source.style.setProperty('--preview-code-bg', '#f6f6f6');
-      source.style.setProperty('--preview-code-border', '#dddddd');
-      source.style.setProperty('--preview-inline-code-bg', '#eeeeee');
-      source.style.setProperty('--preview-inline-code-text', '#8a3333');
-      source.style.setProperty('--preview-table-header-bg', '#f2f2f2');
-      source.style.setProperty('--preview-table-stripe-bg', '#fafafa');
-      source.style.setProperty('--preview-callout-bg', '#f7f7f7');
-
-      const pages = source.querySelectorAll('.pdf-page');
-      pages.forEach((page, index) => {
-        page.style.boxShadow = 'none';
-        page.style.borderRadius = '0';
-        page.style.margin = '0';
-        page.style.transform = 'none';
-        page.style.marginBottom = '0';
-        if (index < pages.length - 1) {
-          page.style.pageBreakAfter = 'always';
-          page.style.breakAfter = 'page';
-        }
-      });
-
-      document.body.appendChild(source);
-      showToast('Generating PDF file…');
-
-      await html2pdf().set({
-        margin: 0,
-        filename,
-        image: { type: 'jpeg', quality: 1.0 },
-        html2canvas: {
-          scale: 2,
-          useCORS: true,
-          logging: false,
-          scrollY: 0,
-          backgroundColor: '#ffffff',
-          windowWidth: exportW
-        },
-        jsPDF: {
-          unit: 'px',
-          format: [exportW, exportH],
-          orientation: dims.w > dims.h ? 'landscape' : 'portrait',
-          hotfixes: ['px_scaling']
-        },
-        pagebreak: { mode: ['css', 'legacy'] }
-      }).from(source).save();
-
-      showToast(`Saved as ${filename}`);
-    } catch (e) {
-      showToast('Direct PDF export issue; use Print / Vector PDF for best results');
-    } finally {
-      if (source && source.parentNode) {
-        source.parentNode.removeChild(source);
-      }
-      if (wasDark) {
-        document.getElementById('hljs-light-theme').disabled = true;
-        document.getElementById('hljs-dark-theme').disabled = false;
-      }
-      document.body.classList.remove('exporting-pdf');
-      exportingPdf = false;
-      if (currentView === 'pdf') renderPdfPreview();
-    }
-  }
-
   let lastModalTrigger = null;
   function openPdfSettingsModal() {
     lastModalTrigger = document.activeElement;
@@ -5464,6 +5667,10 @@ ${bodyHtml}
       tbSize.value = size.toLowerCase();
     }
 
+    document.getElementById("pdf-margins").value = margins;
+    document.getElementById("pdf-font-size").value = fontSize;
+    document.getElementById("pdf-font-size-label").textContent = fontSize + "px";
+    const marginMm = margins === "compact" ? 10 : margins === "wide" ? 20 : 15;
     // Inject @page styles: sheets already have padding so sheet print needs margin: 0
     let styleEl = document.getElementById('dynamic-print-style');
     if (!styleEl) {
@@ -5474,11 +5681,11 @@ ${bodyHtml}
     styleEl.textContent = `
       @media print {
         @page { size: ${size} ${orientation}; margin: 0; }
-        body:not(.printing-pdf) { margin: ${margins}; }
+        body:not(.printing-pdf) #preview { padding: ${marginMm}mm !important; }
       }
     `;
 
-    document.documentElement.style.setProperty('--print-font-size', fontSize);
+    document.documentElement.style.setProperty('--print-font-size', fontSize + 'px');
     schedulePersistState();
 
     if (currentView === 'pdf') {
@@ -5614,6 +5821,8 @@ ${bodyHtml}
 
   // ── PERSISTENCE (LOCAL STORAGE) ──
   function schedulePersistState() {
+    if (!storageReady) return;
+    saveAttempt++;
     clearTimeout(persistTimer);
     saveStatusEl.textContent = 'Saving…';
     saveStatusEl.classList.remove('unsaved');
@@ -5621,40 +5830,45 @@ ${bodyHtml}
     persistTimer = setTimeout(persistNow, 300);
   }
 
-  function persistNow() {
+  let saveAttempt = 0, pendingSaves = 0, lastSaveError = '';
+  async function persistNow() {
+    if (!storageReady) return false;
     clearTimeout(persistTimer);
     persistTimer = null;
-    saveStatusEl.classList.remove('saving');
+    const attempt = ++saveAttempt;
+    pendingSaves++;
+    saveStatusEl.textContent = 'Saving...';
+    saveStatusEl.classList.add('saving');
 
     const values = {
-      markdraft_content: editor.value,
-      markdraft_filename: filenameInput.value,
       markdraft_theme: currentTheme,
       markdraft_print_size: document.getElementById('modal-page-size').value,
       markdraft_print_orientation: document.getElementById('modal-orientation').value,
       markdraft_print_margins: document.getElementById('modal-margins').value,
       markdraft_print_font: document.getElementById('modal-font-size').value,
-      markdraft_print_title: document.getElementById('modal-include-title').checked ? '1' : '0',
       markdraft_print_pagenum: document.getElementById('modal-include-pagenum').checked ? '1' : '0'
     };
 
-    let failed = false;
-    Object.entries(values).forEach(([key, value]) => {
-      try {
-        localStorage.setItem(key, value);
-      } catch (e) {
-        failed = true;
+    try {
+      const backend = await saveNotes(values);
+      if (attempt === saveAttempt) {
+        lastSaveError = '';
+        saveStatusEl.textContent = 'Saved';
+        saveStatusEl.title = `Saved in ${backend === 'indexeddb' ? 'IndexedDB (fallback storage)' : 'browser storage'} at ` + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        saveStatusEl.classList.remove('unsaved', 'saving');
       }
-    });
-
-    if (failed) {
-      saveStatusEl.textContent = 'Save failed';
-      saveStatusEl.classList.add('unsaved');
-      showToast('Browser storage quota exceeded — changes cannot be saved locally!');
-    } else {
-      saveStatusEl.textContent = 'Saved ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-      saveStatusEl.classList.remove('unsaved');
-    }
+      return true;
+    } catch (error) {
+      if (attempt === saveAttempt) {
+        const reason = storageConflict ? 'Notes changed in another tab. Back up before reloading.' : 'Browser saving unavailable. Download Markdown or use Notes > Back up notes.';
+        saveStatusEl.textContent = storageConflict ? 'Conflict' : 'Not saved';
+        saveStatusEl.title = `${reason} (${error.message || 'Storage error'})`;
+        saveStatusEl.classList.add('unsaved'); saveStatusEl.classList.remove('saving');
+        if (lastSaveError !== reason) showToast(reason);
+        lastSaveError = reason;
+      }
+      return false;
+    } finally { pendingSaves--; }
   }
 
   window.addEventListener('storage', e => {
@@ -5667,47 +5881,44 @@ ${bodyHtml}
     schedulePersistState();
   }
 
-  function restoreState() {
+  async function restoreState() {
+    const restored = await restoreNotes();
+    const getPreference = key => {
+      if (Object.hasOwn(restoredPreferences, key)) return restoredPreferences[key];
+      try { return localStorage.getItem(key); } catch (error) { return null; }
+    };
     try {
-      const savedContent = localStorage.getItem('markdraft_content');
-      const savedFilename = localStorage.getItem('markdraft_filename');
-      const savedTheme = localStorage.getItem('markdraft_theme');
-
-      if (savedFilename) {
-        filenameInput.value = savedFilename;
-        document.title = `${savedFilename} — MarkDraft`;
-      }
+      const savedTheme = getPreference('markdraft_theme');
 
       if (savedTheme) setTheme(savedTheme, { silent: true });
 
-      const savedPrintSize = localStorage.getItem('markdraft_print_size');
-      const savedPrintOrientation = localStorage.getItem('markdraft_print_orientation');
-      const savedPrintMargins = localStorage.getItem('markdraft_print_margins');
-      const savedPrintFont = localStorage.getItem('markdraft_print_font');
-      const savedPrintTitle = localStorage.getItem('markdraft_print_title');
-      const savedPrintPageNum = localStorage.getItem('markdraft_print_pagenum');
+      const savedPrintSize = getPreference('markdraft_print_size');
+      const savedPrintOrientation = getPreference('markdraft_print_orientation');
+      const savedPrintMargins = getPreference('markdraft_print_margins');
+      const savedPrintFont = getPreference('markdraft_print_font');
+      const savedPrintPageNum = getPreference('markdraft_print_pagenum');
 
       if (savedPrintSize) document.getElementById('modal-page-size').value = savedPrintSize;
       if (savedPrintOrientation) document.getElementById('modal-orientation').value = savedPrintOrientation;
-      if (savedPrintMargins) document.getElementById('modal-margins').value = savedPrintMargins;
-      if (savedPrintFont) document.getElementById('modal-font-size').value = savedPrintFont;
-      if (savedPrintTitle !== null) document.getElementById('modal-include-title').checked = savedPrintTitle === '1';
+      if (savedPrintMargins) document.getElementById('modal-margins').value = ({'18mm 15mm':'normal','10mm 10mm':'compact','25mm 20mm':'wide','0mm 0mm':'compact'}[savedPrintMargins] || (['normal','compact','wide'].includes(savedPrintMargins) ? savedPrintMargins : 'normal'));
+      if (savedPrintFont) document.getElementById('modal-font-size').value = String(Math.max(11, Math.min(18, Math.round(parseInt(savedPrintFont,10) * (savedPrintFont.endsWith('pt') ? 4/3 : 1)) || 14)));
       if (savedPrintPageNum !== null) document.getElementById('modal-include-pagenum').checked = savedPrintPageNum === '1';
 
-      if (savedContent !== null) {
-        editor.value = savedContent;
-        lastSavedText = savedContent;
-        afterEdit();
-        return true;
-      }
     } catch (e) {}
-    return false;
+    return restored;
   }
 
-  window.addEventListener('beforeunload', persistNow);
+  window.addEventListener('beforeunload', event => {
+    if (persistTimer) persistNow();
+    if (lastSaveError || (storageMode === 'indexeddb' && pendingSaves > 0)) {
+      event.preventDefault(); event.returnValue = '';
+    }
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && persistTimer) persistNow(); });
 
   // ── TEMPLATES ──
   function loadTemplate(key) {
+    if (editor.value.trim() && !confirm('Replace this note with a template? You can undo this change.')) return;
     if (key === 'rtl') {
       loadSampleDemo();
       return;
@@ -6034,8 +6245,7 @@ endmodule
     trigger.addEventListener('click', e => {
       e.preventDefault();
       e.stopPropagation();
-      const isCurrentlyOpen = dropdown.classList.contains('open') ||
-        (!dropdown.classList.contains('force-close') && dropdown.matches(':hover, :focus-within'));
+      const isCurrentlyOpen = dropdown.classList.contains('open');
 
       document.querySelectorAll('.tb-dropdown').forEach(other => {
         other.classList.remove('open');
@@ -6203,19 +6413,50 @@ endmodule
     }
   });
 
-  const restored = restoreState();
-  syncPrintSettings();
-  updateStats();
-  updateLineNumbers();
-  updatePdfFontSize();
-  updatePdfZoom();
-  setView('split');
-
-  if (!restored) {
-    loadSampleDemo();
+  async function initializeEditor() {
+    editor.readOnly = true; filenameInput.disabled = true;
+    document.getElementById('btn-notes').disabled = true;
+    saveStatusEl.textContent = 'Loading...';
+    const restored = await restoreState();
+    storageReady = true;
+    editor.readOnly = false; filenameInput.disabled = false;
+    document.getElementById('btn-notes').disabled = false;
+    syncPrintSettings();
+    updateStats();
+    updateLineNumbers();
+    updatePdfFontSize();
+    updatePdfZoom();
+    await setView('split');
+    if (!restored) editor.focus();
+    await persistNow();
   }
+  initializeEditor();
 
-  persistNow();
+  function loadOptionalScript(url) {
+    return new Promise(resolve => {
+      const script=document.createElement('script');
+      script.src=url; script.async=true;
+      script.onload=()=>resolve(true); script.onerror=()=>resolve(false);
+      document.head.appendChild(script);
+    });
+  }
+  function refreshOptionalRendering() {
+    if (!storageReady) return;
+    renderPreview();
+    if(currentView==='pdf') schedulePdfSnapshot();
+  }
+  // Load advanced enhancements in parallel, after the offline editor is ready.
+  loadOptionalScript('https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js').then(async ok=>{
+    if(ok) {
+      refreshOptionalRendering();
+      if (await loadOptionalScript('https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/mhchem.min.js')) refreshOptionalRendering();
+    }
+  });
+  loadOptionalScript('https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js').then(async ok=>{
+    if(ok) { await loadOptionalScript('https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/verilog.min.js'); refreshOptionalRendering(); }
+  });
+  loadOptionalScript('https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.0/mermaid.min.js').then(ok=>{if(ok)refreshOptionalRendering();});
+
 </script>
 </body>
 </html>

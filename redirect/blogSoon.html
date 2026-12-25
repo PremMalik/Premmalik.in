@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#06070b">
+  <title>Blogs — Coming Soon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:ital,wdth,wght@0,75..125,700..900&display=swap" rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #06070b;
+      --gold: #e6c892;
+    }
+
+    html,
+    body {
+      height: 100%;
+      background-color: var(--bg);
+      color: var(--gold);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow: hidden;
+      touch-action: manipulation;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-image: radial-gradient(
+        circle at 50% 48%,
+        rgba(218, 186, 120, 0.08) 0%,
+        rgba(128, 215, 170, 0.035) 38%,
+        transparent 68%
+      );
+      padding:
+        max(1.5rem, env(safe-area-inset-top))
+        max(1.25rem, env(safe-area-inset-right))
+        max(1.5rem, env(safe-area-inset-bottom))
+        max(1.25rem, env(safe-area-inset-left));
+    }
+
+    .stage {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .title {
+      display: inline-block;
+      font-family: "Hubot Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-weight: 850;
+      font-stretch: 125%;
+      font-variation-settings: "wdth" 125, "wght" 850;
+      font-size: clamp(1.75rem, min(11.8vw, 18svh), 7.75rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      user-select: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.35s cubic-bezier(0.22, 1.35, 0.36, 1);
+      animation: enter 0.75s cubic-bezier(0.22, 1.25, 0.36, 1) both;
+    }
+
+    @media (hover: hover) {
+      .title:hover {
+        transform: translate3d(0, -4px, 0) scale(1.02);
+      }
+    }
+
+    .line {
+      display: block;
+      white-space: nowrap;
+      padding: 0.04em 0.06em;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: float 4.2s ease-in-out infinite;
+    }
+
+    .line-gold {
+      background-image: linear-gradient(
+        105deg,
+        #d7b16f 0%,
+        #f5e1b6 45%,
+        #e6c892 75%,
+        #f5e1b6 100%
+      );
+    }
+
+    .line-mint {
+      word-spacing: 0.04em;
+      background-image: linear-gradient(
+        105deg,
+        #c6a164 0%,
+        #daba78 30%,
+        #9fd09b 70%,
+        #80d7aa 100%
+      );
+      animation-delay: -0.6s;
+    }
+
+    @keyframes enter {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 18px, 0) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+
+    @keyframes float {
+      0%,
+      100% {
+        transform: translate3d(0, 3px, 0);
+      }
+      50% {
+        transform: translate3d(0, -3px, 0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .title,
+      .line {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <h1 class="title" id="title">
+      <span class="line line-gold">Blogs</span>
+      <span class="line line-mint">coming soon</span>
+    </h1>
+  </main>
+
+  <script>
+    (() => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      const title = document.getElementById("title");
+      let activeBounce = null;
+
+      title.addEventListener(
+        "pointerdown",
+        () => {
+          if (activeBounce) activeBounce.cancel();
+          activeBounce = title.animate(
+            [
+              { transform: "translate3d(0, 0, 0) scale(0.96)" },
+              { transform: "translate3d(0, -7px, 0) scale(1.03)", offset: 0.4 },
+              { transform: "translate3d(0, 2px, 0) scale(0.99)", offset: 0.75 },
+              { transform: "translate3d(0, 0, 0) scale(1)" }
+            ],
+            {
+              duration: 500,
+              easing: "cubic-bezier(0.22, 1, 0.36, 1)"
+            }
+          );
+          activeBounce.onfinish = () => {
+            activeBounce = null;
+          };
+        },
+        { passive: true }
+      );
+    })();
+  </script>
+</body>
+</html>

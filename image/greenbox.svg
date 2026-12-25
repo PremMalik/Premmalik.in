@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="GreenBox - Secure File Encryption">
+  <defs>
+    
+    <radialGradient id="bgGlow" cx="50%" cy="48%" r="60%">
+      <stop offset="0%" stop-color="#112e20" />
+      <stop offset="58%" stop-color="#0a1410" />
+      <stop offset="100%" stop-color="#060a08" />
+    </radialGradient>
+
+    
+    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#22c55e" stroke-opacity="0.08" stroke-width="1" />
+    </pattern>
+
+    
+    <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="9" result="blur1" />
+      <feGaussianBlur stdDeviation="3" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur1" />
+        <feMergeNode in="blur2" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    
+    <filter id="iconGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    
+    <radialGradient id="matrixMaskGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22" />
+      <stop offset="70%" stop-color="#ffffff" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+    <mask id="matrixMask">
+      <rect x="700" y="135" width="440" height="240" fill="url(#matrixMaskGrad)" />
+    </mask>
+  </defs>
+
+  
+  <rect width="1200" height="675" fill="url(#bgGlow)" />
+  <rect width="1200" height="675" fill="url(#grid)" />
+
+  
+  <rect x="1134" y="54" width="12" height="12" fill="#22c55e" fill-opacity="0.24" />
+  <rect x="54" y="609" width="12" height="12" fill="#22c55e" fill-opacity="0.24" />
+
+  
+  <g mask="url(#matrixMask)" fill="#4ade80" font-family="&#39;Courier New&#39;, Consolas, monospace" font-size="16" letter-spacing="2.5">
+    <text x="720" y="175">01001101 01100101 10110001 01011001</text>
+    <text x="710" y="202">11010010 00101101 01110100 10010110</text>
+    <text x="725" y="229">01100111 10110010 01001110 00110101</text>
+    <text x="715" y="256">10011010 01011001 11001011 01101000</text>
+    <text x="720" y="283">01011011 10001101 01100100 10101110</text>
+    <text x="710" y="310">11001001 01110100 00101101 01010111</text>
+    <text x="725" y="337">00110110 10100111 01011010 11001001</text>
+  </g>
+
+  
+  <g filter="url(#iconGlow)">
+    
+    <polygon points="150,185 220,223 150,261 80,223" fill="#123020" fill-opacity="0.72" stroke="#4ade80" stroke-width="4.5" stroke-linejoin="round" />
+    <polygon points="80,223 150,261 150,340 80,302" fill="#0c2418" fill-opacity="0.86" stroke="#4ade80" stroke-width="4.5" stroke-linejoin="round" />
+    <polygon points="150,261 220,223 220,302 150,340" fill="#091c13" fill-opacity="0.92" stroke="#4ade80" stroke-width="4.5" stroke-linejoin="round" />
+
+    
+    <path d="M 133,188 V 170 A 17,17 0 0 1 167,170 V 188" fill="none" stroke="#4ade80" stroke-width="7.5" stroke-linecap="round" />
+    <rect x="122" y="185" width="56" height="42" rx="7" fill="#4ade80" />
+    
+    <circle cx="150" cy="202" r="4.5" fill="#0a1a12" />
+    <path d="M 147.5,205 L 146,216 H 154 L 152.5,205 Z" fill="#0a1a12" />
+
+    
+    <g transform="translate(185, 284) skewY(-28.5)">
+      <path d="M -9,-7 V -16 A 9,9 0 0 1 9,-16 V -7" fill="none" stroke="#4ade80" stroke-width="3.2" stroke-linecap="round" />
+      <rect x="-15" y="-7" width="30" height="24" rx="3.5" fill="#102e1f" stroke="#4ade80" stroke-width="3.2" />
+      <circle cx="0" cy="3" r="2.6" fill="#4ade80" />
+      <line x1="0" y1="5.5" x2="0" y2="11.5" stroke="#4ade80" stroke-width="2.6" stroke-linecap="round" />
+    </g>
+  </g>
+
+  
+  <g font-family="&#39;Segoe UI&#39;, &#39;Montserrat&#39;, &#39;Arial Black&#39;, system-ui, -apple-system, sans-serif" font-size="138" font-weight="900" letter-spacing="4">
+    
+    <text x="256" y="302" fill="none" stroke="#22c55e" stroke-width="14" stroke-linejoin="round" filter="url(#neonGlow)">GREENBOX</text>
+    
+    <text x="256" y="302" fill="none" stroke="#4ade80" stroke-width="5" stroke-linejoin="round">GREENBOX</text>
+    
+    <text x="256" y="302" fill="#ffffff">GREENBOX</text>
+  </g>
+
+  
+  <text x="600" y="412" text-anchor="middle" fill="#e6f7ed" font-family="&#39;Segoe UI&#39;, &#39;Inter&#39;, system-ui, -apple-system, sans-serif" font-size="44" font-weight="600" letter-spacing="9">
+    SECURE FILE ENCRYPTION
+  </text>
+
+  
+  <g>
+    <rect x="180" y="462" width="840" height="62" rx="31" fill="#0d1e16" fill-opacity="0.88" stroke="#2b5941" stroke-width="2" />
+    <text x="600" y="501" text-anchor="middle" fill="#9bc2ae" font-family="&#39;Segoe UI&#39;, &#39;Inter&#39;, system-ui, -apple-system, sans-serif" font-size="24" font-weight="600" letter-spacing="3">
+      AES-256  ·  ZERO-KNOWLEDGE  ·  SINGLE BINARY
+    </text>
+  </g>
+</svg>

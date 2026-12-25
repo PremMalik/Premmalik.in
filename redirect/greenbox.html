@@ -568,80 +568,6 @@
       line-height: 1.7;
     }
 
-    /* ── BENTO FEATURES ── */
-    .bento-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
-    }
-
-    .bento-card {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      padding: 1.4rem;
-      transition: all 0.3s;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .bento-card:hover {
-      border-color: var(--card-hover);
-      transform: translateY(-3px);
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3), 0 0 20px var(--green-glow);
-    }
-
-    .bento-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--green), transparent);
-      opacity: 0;
-      transition: opacity 0.3s;
-    }
-
-    .bento-card:hover::before {
-      opacity: 1;
-    }
-
-    .bento-wide {
-      grid-column: span 2;
-    }
-
-    .bento-icon {
-      font-size: 1.6rem;
-      margin-bottom: 0.7rem;
-      display: block;
-    }
-
-    .bento-title {
-      font-size: 0.9rem;
-      font-weight: 700;
-      margin-bottom: 0.35rem;
-      color: var(--text);
-    }
-
-    .bento-desc {
-      font-size: 0.78rem;
-      color: var(--text-dim);
-      line-height: 1.6;
-    }
-
-    .bento-code {
-      margin-top: 0.7rem;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.68rem;
-      background: rgba(0, 0, 0, 0.3);
-      border-radius: 6px;
-      padding: 0.5rem 0.7rem;
-      color: var(--green);
-      border: 1px solid rgba(0, 255, 136, 0.1);
-      line-height: 1.6;
-    }
-
     /* ── DEMO ── */
     .demo-container {
       background: var(--card);
@@ -735,48 +661,237 @@
       font-family: 'Inter', sans-serif;
     }
 
-    .demo-btn:hover {
+    .demo-btn:hover:not(:disabled) {
       background: var(--green);
       color: #000;
     }
 
+    .demo-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .demo-pipeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .pipeline-step {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 0.55rem 0.7rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      transition: all 0.25s ease;
+    }
+
+    .pipeline-step .p-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      transition: all 0.25s ease;
+    }
+
+    .pipeline-step .p-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+
+    .pipeline-step .p-title {
+      font-weight: 600;
+      font-size: 0.72rem;
+    }
+
+    .pipeline-step .p-sub {
+      font-size: 0.63rem;
+      opacity: 0.8;
+    }
+
+    .pipeline-step.active {
+      border-color: var(--green);
+      background: rgba(0, 255, 136, 0.08);
+      color: var(--text);
+      box-shadow: 0 0 14px rgba(0, 255, 136, 0.12);
+    }
+
+    .pipeline-step.active .p-num {
+      background: var(--green);
+      border-color: var(--green);
+      color: #000;
+    }
+
+    .pipeline-step.done {
+      border-color: rgba(0, 255, 136, 0.35);
+      color: var(--green);
+    }
+
+    .pipeline-step.done .p-num {
+      background: rgba(0, 255, 136, 0.18);
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .demo-progress-wrap {
+      height: 3px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+
+    .demo-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--green), #7aff9e);
+      border-radius: 999px;
+      transition: width 0.35s ease, background 0.3s ease;
+    }
+
+    .demo-progress-bar.locked {
+      background: linear-gradient(90deg, #ff5f5f, #ff8585);
+    }
+
     .file-display {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      line-height: 1.8;
-      border-radius: 8px;
-      padding: 1.2rem;
-      min-height: 160px;
-      position: relative;
+      font-size: 0.74rem;
+      line-height: 1.75;
+      border-radius: 10px;
       overflow: hidden;
-      transition: background 0.3s;
+      position: relative;
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    .file-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.55rem 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      background: rgba(0, 0, 0, 0.25);
+      font-size: 0.7rem;
+      flex-wrap: wrap;
+    }
+
+    .file-name {
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .file-badge {
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .file-badge.plain {
+      background: rgba(255, 170, 0, 0.14);
+      color: #ffbe42;
+      border: 1px solid rgba(255, 170, 0, 0.3);
+    }
+
+    .file-badge.encrypted {
+      background: rgba(255, 80, 80, 0.14);
+      color: #ff7b7b;
+      border: 1px solid rgba(255, 80, 80, 0.3);
+    }
+
+    .file-badge.decrypted {
+      background: rgba(0, 255, 136, 0.14);
+      color: var(--green);
+      border: 1px solid rgba(0, 255, 136, 0.3);
+    }
+
+    .file-body {
+      padding: 1rem 1.15rem;
+      min-height: 195px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.18rem;
+    }
+
+    .file-line {
+      white-space: pre-wrap;
+      word-break: break-all;
+      transition: color 0.25s ease, opacity 0.25s ease;
+    }
+
+    .file-line.transforming {
+      color: #ffbe42;
+    }
+
+    .file-line.locked-line {
+      color: #ff7b7b;
+    }
+
+    .file-line.restored-line {
+      color: #7aff9e;
     }
 
     .file-display.plain {
       background: rgba(0, 255, 136, 0.04);
-      border: 1px solid rgba(0, 255, 136, 0.1);
-      color: #a8d8b0;
+      border: 1px solid rgba(0, 255, 136, 0.14);
+      color: #b8e2c0;
     }
 
     .file-display.encrypted {
-      background: rgba(255, 50, 50, 0.04);
-      border: 1px solid rgba(255, 50, 50, 0.1);
-      color: #ff6b6b;
+      background: rgba(255, 50, 50, 0.05);
+      border: 1px solid rgba(255, 80, 80, 0.22);
+      color: #ff7b7b;
     }
 
     .file-display.decrypted {
       background: rgba(0, 255, 136, 0.06);
-      border: 1px solid rgba(0, 255, 136, 0.2);
-      color: #7aff9e;
+      border: 1px solid rgba(0, 255, 136, 0.24);
+      color: #8bffac;
     }
 
     .demo-status {
       display: flex;
       align-items: center;
-      gap: 0.4rem;
-      margin-top: 0.8rem;
-      font-size: 0.72rem;
+      justify-content: space-between;
+      gap: 0.8rem;
+      margin-top: 0.85rem;
+      font-size: 0.74rem;
       font-family: 'JetBrains Mono', monospace;
+      flex-wrap: wrap;
+    }
+
+    .demo-status-left {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .demo-explain {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.76rem;
+      color: var(--text-dim);
+      margin-top: 0.55rem;
+      padding: 0.65rem 0.9rem;
+      background: rgba(255, 255, 255, 0.02);
+      border-left: 2px solid var(--green);
+      border-radius: 0 6px 6px 0;
+      line-height: 1.5;
     }
 
     .status-dot {
@@ -896,12 +1011,29 @@
     }
 
     /* ── FAQ ── */
+    .faq-layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .faq-header .section-desc {
+      margin-bottom: 0;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
     .faq-item {
       border: 1px solid var(--card-border);
-      border-radius: 10px;
-      margin-bottom: 0.6rem;
+      border-radius: 12px;
       overflow: hidden;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      background: var(--card);
     }
 
     .faq-item:hover {
@@ -909,18 +1041,18 @@
     }
 
     .faq-q {
-      padding: 1rem 1.2rem;
+      padding: 1.05rem 1.25rem;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.8rem;
+      gap: 1rem;
       font-weight: 500;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       color: var(--text);
       user-select: none;
       background: var(--card);
-      transition: background 0.2s;
+      transition: background 0.2s, color 0.2s;
     }
 
     .faq-q:hover {
@@ -929,11 +1061,12 @@
 
     .faq-q.open {
       color: var(--green);
+      background: rgba(0, 255, 136, 0.04);
     }
 
     .faq-arrow {
-      width: 18px;
-      height: 18px;
+      width: 22px;
+      height: 22px;
       border: 1px solid var(--card-border);
       border-radius: 50%;
       display: flex;
@@ -959,14 +1092,15 @@
     }
 
     .faq-a.open {
-      max-height: 250px;
+      max-height: 320px;
     }
 
     .faq-a-inner {
-      padding: 0.8rem 1.2rem 1.2rem;
-      font-size: 0.8rem;
+      padding: 0.9rem 1.25rem 1.25rem;
+      font-size: 0.82rem;
       color: var(--text-dim);
       line-height: 1.7;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
     }
 
     .faq-a-inner strong {
@@ -1079,12 +1213,13 @@
 
     /* ── RESPONSIVE ── */
     @media (max-width: 800px) {
-      .bento-grid {
-        grid-template-columns: 1fr 1fr;
+      .demo-pipeline {
+        grid-template-columns: repeat(2, 1fr);
       }
 
-      .bento-wide {
-        grid-column: span 2;
+      .faq-layout {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
       }
 
       .steps-row {
@@ -1116,12 +1251,8 @@
         display: none;
       }
 
-      .bento-grid {
+      .demo-pipeline {
         grid-template-columns: 1fr;
-      }
-
-      .bento-wide {
-        grid-column: span 1;
       }
 
       .steps-row {
@@ -1156,7 +1287,6 @@
       <div class="nav-logo-text">GreenBox</div>
     </div>
     <ul class="nav-links">
-      <li><a href="#features">Features</a></li>
       <li><a href="#demo">Demo</a></li>
       <li><a href="#how">How It Works</a></li>
       <li><a href="#faq">FAQ</a></li>
@@ -1252,68 +1382,6 @@
     </div>
   </section>
 
-  <!-- ── FEATURES ── -->
-  <section id="features" class="section">
-    <div class="section-inner fade-in">
-      <div class="section-label">Features</div>
-      <h2 class="section-title">Everything. <span style="color: var(--green);">Nothing Wasted.</span></h2>
-      <p class="section-desc">Every feature exists for a reason. No bloat. No fluff.</p>
-
-      <div class="bento-grid">
-        <div class="bento-card" id="feature-aes">
-          <span class="bento-icon">🔒</span>
-          <div class="bento-title">AES-256 CTR Mode</div>
-          <div class="bento-desc">The gold standard used by the NSA for TOP SECRET documents. Your files get the same
-            protection as state secrets.</div>
-          <div class="bento-code">Key: 256-bit · Mode: CTR · Rounds: 14</div>
-        </div>
-
-        <div class="bento-card" id="feature-ram">
-          <span class="bento-icon">🧠</span>
-          <div class="bento-title">VirtualLock RAM Protection</div>
-          <div class="bento-desc">Your key is locked in physical RAM. The OS can't page it to disk. Gone the moment
-            encryption finishes.</div>
-        </div>
-
-        <div class="bento-card" id="feature-speed">
-          <span class="bento-icon">⚡</span>
-          <div class="bento-title">Multi-threaded Speed</div>
-          <div class="bento-desc">All CPU cores utilized. 1MB chunks fly through encryption in parallel — large files
-            done in seconds.</div>
-        </div>
-
-        <div class="bento-card bento-wide" id="feature-native">
-          <span class="bento-icon">🏛️</span>
-          <div class="bento-title">Windows Native Crypto API — Zero Dependencies</div>
-          <div class="bento-desc">Only Windows BCrypt (built-in). No OpenSSL. No DLL hell. No supply chain attacks.
-            Audited by Microsoft for decades.</div>
-          <div class="bento-code">API: Windows CNG · Provider: BCrypt.dll · External DLLs: 0</div>
-        </div>
-
-        <div class="bento-card" id="feature-hmac">
-          <span class="bento-icon">🛡️</span>
-          <div class="bento-title">Dual HMAC Verification</div>
-          <div class="bento-desc">Two HMAC-SHA256 passes before any write. Tampered file? Wrong key? Corrupted data?
-            Nothing gets written.</div>
-        </div>
-
-        <div class="bento-card" id="feature-timestamp">
-          <span class="bento-icon">🕒</span>
-          <div class="bento-title">Timestamp Preservation</div>
-          <div class="bento-desc">Real creation & modification times stored inside the encrypted file. Decrypt and your
-            file is restored exactly as it was.</div>
-        </div>
-
-        <div class="bento-card" id="feature-free">
-          <span class="bento-icon">💚</span>
-          <div class="bento-title">100% Free — Forever</div>
-          <div class="bento-desc">No subscription. No trial. No "pro" tier. Personal & commercial use. Because privacy
-            is a right, not a luxury.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ── LIVE DEMO ── -->
   <section id="demo" class="section">
     <div class="section-inner">
@@ -1325,22 +1393,67 @@
       </div>
 
       <div class="demo-container fade-in">
-        <div class="scan-line"></div>
         <div class="demo-header">
           <div class="demo-tabs">
-            <button class="demo-tab active" id="tab-plain" onclick="setTab('plain')">📄 Original</button>
-            <button class="demo-tab" id="tab-encrypted" onclick="setTab('encrypted')">🔒 Encrypted</button>
-            <button class="demo-tab" id="tab-decrypted" onclick="setTab('decrypted')">🔓 Decrypted</button>
+            <button class="demo-tab active" id="tab-plain" onclick="setTab('plain')">📄 1. Original</button>
+            <button class="demo-tab" id="tab-encrypted" onclick="setTab('encrypted')">🔒 2. Encrypted</button>
+            <button class="demo-tab" id="tab-decrypted" onclick="setTab('decrypted')">🔓 3. Decrypted</button>
           </div>
-          <button class="demo-btn" id="animate-btn" onclick="runAnimation()">▶ Animate</button>
+          <button class="demo-btn" id="animate-btn" onclick="runAnimation()">▶ Animate Flow</button>
         </div>
+
+        <div class="demo-pipeline">
+          <div class="pipeline-step" id="pstep-1">
+            <div class="p-num">1</div>
+            <div class="p-text">
+              <span class="p-title">Read File</span>
+              <span class="p-sub">Plaintext input</span>
+            </div>
+          </div>
+          <div class="pipeline-step" id="pstep-2">
+            <div class="p-num">2</div>
+            <div class="p-text">
+              <span class="p-title">Derive Key</span>
+              <span class="p-sub">100K PBKDF2</span>
+            </div>
+          </div>
+          <div class="pipeline-step" id="pstep-3">
+            <div class="p-num">3</div>
+            <div class="p-text">
+              <span class="p-title">AES-256-CTR</span>
+              <span class="p-sub">Lock &amp; sign HMAC</span>
+            </div>
+          </div>
+          <div class="pipeline-step" id="pstep-4">
+            <div class="p-num">4</div>
+            <div class="p-text">
+              <span class="p-title">Decrypt</span>
+              <span class="p-sub">Verify &amp; restore</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-progress-wrap">
+          <div class="demo-progress-bar" id="demo-progress-bar"></div>
+        </div>
+
         <div class="file-display plain" id="file-display">
-          <div id="file-content"></div>
+          <div class="file-bar">
+            <div class="file-name" id="file-name">📄 secret_project.txt</div>
+            <div class="file-badge plain" id="file-badge">UNPROTECTED PLAINTEXT</div>
+          </div>
+          <div class="file-body" id="file-content"></div>
         </div>
+
         <div class="demo-status">
-          <div class="status-dot green" id="status-dot"></div>
-          <span id="status-text" style="color: var(--text-dim);">Awaiting command — click Animate to see encryption in
-            action</span>
+          <div class="demo-status-left">
+            <div class="status-dot green" id="status-dot"></div>
+            <span id="status-text" style="color: var(--text);">Ready — click "Animate Flow" or switch tabs above</span>
+          </div>
+          <span id="status-meta" style="color: var(--text-muted); font-size: 0.68rem;">Mode: Interactive</span>
+        </div>
+        <div class="demo-explain" id="demo-explain">
+          This is your original readable file on disk. Anyone who opens it can read every line. Click <strong>Animate Flow</strong> to watch GreenBox lock it with AES-256 and unlock it again.
         </div>
       </div>
 
@@ -1406,61 +1519,66 @@
   <!-- ── FAQ ── -->
   <section id="faq" class="section">
     <div class="section-inner fade-in">
-      <div class="section-label">Questions</div>
-      <h2 class="section-title">We've Heard <span style="color: var(--green);">Everything</span></h2>
-
-      <div style="margin-top: 1.5rem; max-width: 700px;">
-        <div class="faq-item" id="faq-free">
-          <div class="faq-q" onclick="toggleFaq(this)">
-            Is it really free? What's the catch?
-            <div class="faq-arrow">▼</div>
-          </div>
-          <div class="faq-a">
-            <div class="faq-a-inner">
-              <strong>There is no catch.</strong> No subscription, no trial, no ads, no telemetry, no data collection.
-              We built GreenBox because everyone deserves privacy — not just people who can afford enterprise software.
-              Use it personally, commercially, forever. The only thing we ask is nothing.
-            </div>
-          </div>
+      <div class="faq-layout">
+        <div class="faq-header">
+          <div class="section-label">Questions</div>
+          <h2 class="section-title">We've Heard <span style="color: var(--green);">Everything</span></h2>
+          <p class="section-desc">Clear, honest answers about security, privacy, and how GreenBox protects your files.</p>
         </div>
 
-        <div class="faq-item" id="faq-password">
-          <div class="faq-q" onclick="toggleFaq(this)">
-            What happens if I forget my password?
-            <div class="faq-arrow">▼</div>
-          </div>
-          <div class="faq-a">
-            <div class="faq-a-inner">
-              <strong>Your file is gone.</strong> And we mean that in the best possible way. No backdoor, no recovery
-              mechanism. Your password is the key. No key = no access. This is by design — a backdoor for you is a
-              backdoor for attackers too.
+        <div class="faq-list">
+          <div class="faq-item" id="faq-free">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              <span>Is it really free? What's the catch?</span>
+              <div class="faq-arrow">▼</div>
+            </div>
+            <div class="faq-a">
+              <div class="faq-a-inner">
+                <strong>There is no catch.</strong> No subscription, no trial, no ads, no telemetry, no data collection.
+                We built GreenBox because everyone deserves privacy — not just people who can afford enterprise software.
+                Use it personally, commercially, forever. The only thing we ask is nothing.
+              </div>
             </div>
           </div>
-        </div>
 
-        <div class="faq-item" id="faq-breakable">
-          <div class="faq-q" onclick="toggleFaq(this)">
-            Can hackers break the encryption?
-            <div class="faq-arrow">▼</div>
-          </div>
-          <div class="faq-a">
-            <div class="faq-a-inner">
-              <strong>Mathematically, no.</strong> AES-256 has never been broken. The best known attack is brute force,
-              which would take longer than the age of the universe with all computing power on Earth. PBKDF2 with
-              100,000 iterations makes password guessing infeasible. Your encrypted file is safe anywhere.
+          <div class="faq-item" id="faq-password">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              <span>What happens if I forget my password?</span>
+              <div class="faq-arrow">▼</div>
+            </div>
+            <div class="faq-a">
+              <div class="faq-a-inner">
+                <strong>Your file is gone.</strong> And we mean that in the best possible way. No backdoor, no recovery
+                mechanism. Your password is the key. No key = no access. This is by design — a backdoor for you is a
+                backdoor for attackers too.
+              </div>
             </div>
           </div>
-        </div>
 
-        <div class="faq-item" id="faq-offline">
-          <div class="faq-q" onclick="toggleFaq(this)">
-            Does GreenBox phone home?
-            <div class="faq-arrow">▼</div>
+          <div class="faq-item" id="faq-breakable">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              <span>Can hackers break the encryption?</span>
+              <div class="faq-arrow">▼</div>
+            </div>
+            <div class="faq-a">
+              <div class="faq-a-inner">
+                <strong>Mathematically, no.</strong> AES-256 has never been broken. The best known attack is brute force,
+                which would take longer than the age of the universe with all computing power on Earth. PBKDF2 with
+                100,000 iterations makes password guessing infeasible. Your encrypted file is safe anywhere.
+              </div>
+            </div>
           </div>
-          <div class="faq-a">
-            <div class="faq-a-inner">
-              <strong>Absolutely not.</strong> Zero network connections. Ever. No analytics, no update checker, no crash
-              reporting. Your files, your password, your machine. Works perfectly on air-gapped systems with no network.
+
+          <div class="faq-item" id="faq-offline">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              <span>Does GreenBox phone home?</span>
+              <div class="faq-arrow">▼</div>
+            </div>
+            <div class="faq-a">
+              <div class="faq-a-inner">
+                <strong>Absolutely not.</strong> Zero network connections. Ever. No analytics, no update checker, no crash
+                reporting. Your files, your password, your machine. Works perfectly on air-gapped systems with no network.
+              </div>
             </div>
           </div>
         </div>
@@ -1625,60 +1743,101 @@
     window.addEventListener('resize', () => { resizeCanvas(); initParticles(); });
 
     // ── DEMO ──
-    const plainContent = `Project: APOLLO CLASSIFIED
-Author: Dr. Sarah Chen
-Date: 2024-01-15 09:23:41
-Budget: $4,200,000.00
-Status: TOP SECRET
-Clearance Level: 5
-Personnel Count: 847
-Location: Building 7-B
-Notes: Proceed as planned.`;
+    const plainLines = [
+      'Project: APOLLO CLASSIFIED',
+      'Author:  Dr. Sarah Chen',
+      'Date:    2024-01-15 09:23:41',
+      'Budget:  $4,200,000.00',
+      'Status:  TOP SECRET | Clearance: Level 5',
+      'Notes:   Proceed with deployment as planned.'
+    ];
 
-    const encChars = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz+/=!@#$%^&*()';
+    const encryptedLines = [
+      '[GBOX v2] SALT:9f82a1c4e7b03d12  IV:4c1e89b7a2f0551d',
+      '0x7A 0xF9 0x22 0xC1 0x8E 0x04 0xB3 0x5D 0x19 0xE6 0x4A 0x81',
+      '0xD4 0x30 0x9B 0x6F 0x12 0xA8 0x77 0x45 0xC9 0x0E 0x61 0xF2',
+      '0x53 0x8A 0xE1 0x1B 0x94 0x6C 0x07 0x3D 0xFA 0x28 0x7E 0xB5',
+      '0x1C 0x64 0xA9 0xF0 0x38 0xD2 0x87 0x51 0x0B 0x9E 0x43 0xC6',
+      '[HMAC-SHA256] 8d4f2c9a1b7e603f...e2a91c4d (VERIFIED)'
+    ];
 
-    function genGarbage(len) {
-      let r = '', ll = 48;
-      for (let i = 0; i < len; i++) {
-        if (i > 0 && i % ll === 0) r += '\n';
-        r += encChars[Math.floor(Math.random() * encChars.length)];
-      }
-      return r;
-    }
-
-    let currentTab = 'plain', animRunning = false, garbleInt;
+    let currentTab = 'plain', animRunning = false;
     const fileDsp = document.getElementById('file-display');
     const fileCnt = document.getElementById('file-content');
+    const fileNameEl = document.getElementById('file-name');
+    const fileBadgeEl = document.getElementById('file-badge');
     const sDot = document.getElementById('status-dot');
     const sTxt = document.getElementById('status-text');
+    const sMeta = document.getElementById('status-meta');
+    const demoExplain = document.getElementById('demo-explain');
+    const progressBar = document.getElementById('demo-progress-bar');
+    const animateBtn = document.getElementById('animate-btn');
+
+    function renderLines(lines, lineClass = '') {
+      fileCnt.innerHTML = '';
+      lines.forEach(text => {
+        const div = document.createElement('div');
+        div.className = 'file-line' + (lineClass ? ' ' + lineClass : '');
+        div.textContent = text;
+        fileCnt.appendChild(div);
+      });
+    }
+
+    function setPipeline(activeStep, doneSteps = []) {
+      for (let i = 1; i <= 4; i++) {
+        const el = document.getElementById('pstep-' + i);
+        el.classList.remove('active', 'done');
+        if (doneSteps.includes(i)) el.classList.add('done');
+        if (i === activeStep) el.classList.add('active');
+      }
+    }
 
     function setTab(tab, force = false) {
       if (animRunning && !force) return;
       currentTab = tab;
-      clearInterval(garbleInt);
       document.getElementById('tab-plain').classList.toggle('active', tab === 'plain');
       document.getElementById('tab-encrypted').classList.toggle('active', tab === 'encrypted');
       document.getElementById('tab-decrypted').classList.toggle('active', tab === 'decrypted');
       fileDsp.className = 'file-display';
+      progressBar.classList.remove('locked');
 
       if (tab === 'plain') {
         fileDsp.classList.add('plain');
-        fileCnt.textContent = plainContent;
-        sDot.className = 'status-dot green';
-        sTxt.textContent = '✓ Original file — readable, unprotected, vulnerable';
+        fileNameEl.textContent = '📄 secret_project.txt';
+        fileBadgeEl.className = 'file-badge plain';
+        fileBadgeEl.textContent = 'UNPROTECTED PLAINTEXT';
+        renderLines(plainLines);
+        setPipeline(1, []);
+        progressBar.style.width = '25%';
+        sDot.className = 'status-dot yellow';
+        sTxt.textContent = 'Original file — readable by anyone with disk access';
+        sMeta.textContent = 'Size: 214 B · Unencrypted';
+        demoExplain.innerHTML = '<strong>Step 1 (Original):</strong> This is your plain, readable document. Without encryption, anyone who accesses the file or drive can read it.';
       } else if (tab === 'encrypted') {
         fileDsp.classList.add('encrypted');
+        fileNameEl.textContent = '🔒 secret_project.txt.gbox';
+        fileBadgeEl.className = 'file-badge encrypted';
+        fileBadgeEl.textContent = 'AES-256-CTR LOCKED';
+        renderLines(encryptedLines, 'locked-line');
+        setPipeline(3, [1, 2]);
+        progressBar.classList.add('locked');
+        progressBar.style.width = '75%';
         sDot.className = 'status-dot red';
-        sTxt.textContent = '🔒 AES-256 encrypted — pure noise. Unreadable without key.';
-        fileCnt.textContent = genGarbage(plainContent.length * 1.1 | 0);
-        garbleInt = setInterval(() => {
-          fileCnt.textContent = genGarbage(plainContent.length * 1.1 | 0);
-        }, 80);
+        sTxt.textContent = 'Encrypted — unreadable ciphertext + HMAC-SHA256 signature';
+        sMeta.textContent = 'AES-256 · 100K PBKDF2 · Key wiped';
+        demoExplain.innerHTML = '<strong>Step 3 (Encrypted):</strong> Your password was stretched 100,000 times with PBKDF2 to derive a 256-bit key. AES-256-CTR turned the file into random-looking bytes, and HMAC-SHA256 signed it against tampering.';
       } else {
         fileDsp.classList.add('decrypted');
+        fileNameEl.textContent = '🔓 secret_project.txt';
+        fileBadgeEl.className = 'file-badge decrypted';
+        fileBadgeEl.textContent = 'HMAC VERIFIED · RESTORED';
+        renderLines(plainLines, 'restored-line');
+        setPipeline(0, [1, 2, 3, 4]);
+        progressBar.style.width = '100%';
         sDot.className = 'status-dot green';
-        sTxt.textContent = '✓ Decrypted — HMAC verified, timestamps restored';
-        fileCnt.textContent = plainContent;
+        sTxt.textContent = 'Decrypted — HMAC verified, original content & timestamps restored';
+        sMeta.textContent = 'Integrity: 100% Match';
+        demoExplain.innerHTML = '<strong>Step 4 (Decrypted):</strong> With the right password, GreenBox verifies the HMAC signature first, then decrypts the bytes back to your exact original file.';
       }
     }
     setTab('plain');
@@ -1688,87 +1847,108 @@ Notes: Proceed as planned.`;
     async function runAnimation() {
       if (animRunning) return;
       animRunning = true;
-      clearInterval(garbleInt);
+      animateBtn.disabled = true;
+      animateBtn.textContent = '⏳ Running...';
 
-      setTab('plain', true); sDot.className = 'status-dot green';
-      sTxt.textContent = '📄 Reading original file...';
-      await sleep(700);
-
+      // Phase 1: Original File
+      setTab('plain', true);
+      setPipeline(1, []);
+      progressBar.style.width = '15%';
       sDot.className = 'status-dot yellow';
-      sTxt.textContent = '🔑 Running 100,000 PBKDF2 iterations...';
-      for (let i = 0; i < 6; i++) {
-        fileCnt.textContent = `PBKDF2 Iteration: ${Math.floor((i / 6) * 100000).toLocaleString()} / 100,000\nDeriving 256-bit key...\n\n` + genGarbage(50);
-        await sleep(130);
-      }
-      await sleep(300);
+      sTxt.textContent = '1/4 Reading original plaintext file...';
+      sMeta.textContent = 'Reading secret_project.txt';
+      demoExplain.innerHTML = '<strong>Step 1 — Read File:</strong> GreenBox reads your original document in memory without modifying it yet.';
+      await sleep(1300);
 
-      fileDsp.className = 'file-display encrypted';
-      sDot.className = 'status-dot red';
-      sTxt.textContent = '⚡ AES-256-CTR encrypting — chunk by chunk...';
-      const chars = plainContent.split('');
-      for (let f = 0; f < 16; f++) {
-        const frac = f / 16;
-        let d = '';
-        for (let i = 0; i < chars.length; i++)
-          d += (i / chars.length < frac)
-            ? encChars[Math.floor(Math.random() * encChars.length)]
-            : chars[i];
-        fileCnt.textContent = d;
-        await sleep(50);
-      }
-      fileCnt.textContent = genGarbage(plainContent.length * 1.1 | 0);
-
+      // Phase 2: PBKDF2 Key Derivation
+      setPipeline(2, [1]);
+      progressBar.style.width = '40%';
       sDot.className = 'status-dot yellow';
-      sTxt.textContent = '🛡️ HMAC-SHA256 Pass 1: signing header...';
-      await sleep(400);
-      sTxt.textContent = '🛡️ HMAC-SHA256 Pass 2: signing data...';
-      await sleep(400);
+      sTxt.textContent = '2/4 Deriving 256-bit key from password (100,000 PBKDF2 rounds)...';
+      sMeta.textContent = 'Key locked in RAM (VirtualLock)';
+      demoExplain.innerHTML = '<strong>Step 2 — Derive Key:</strong> Your password is stretched 100,000 times with a random salt so brute-force guessing is practically impossible. The key stays locked in physical RAM.';
+      for (let i = 1; i <= 5; i++) {
+        sMeta.textContent = `PBKDF2: ${(i * 20000).toLocaleString()} / 100,000`;
+        await sleep(240);
+      }
 
-      sDot.className = 'status-dot green';
-      sTxt.textContent = '✅ Both HMAC checks passed — file saved. Key wiped from RAM.';
-      garbleInt = setInterval(() => {
-        fileCnt.textContent = genGarbage(plainContent.length * 1.1 | 0);
-      }, 80);
-
+      // Phase 3: Line-by-line AES-256 Encryption
       document.getElementById('tab-plain').classList.remove('active');
       document.getElementById('tab-encrypted').classList.add('active');
       document.getElementById('tab-decrypted').classList.remove('active');
       currentTab = 'encrypted';
 
-      await sleep(1500);
-      clearInterval(garbleInt);
+      setPipeline(3, [1, 2]);
+      progressBar.classList.add('locked');
+      progressBar.style.width = '68%';
+      fileDsp.className = 'file-display encrypted';
+      fileNameEl.textContent = '🔒 secret_project.txt.gbox';
+      fileBadgeEl.className = 'file-badge encrypted';
+      fileBadgeEl.textContent = 'ENCRYPTING...';
+      sDot.className = 'status-dot red';
+      sTxt.textContent = '3/4 Encrypting each block with AES-256-CTR & signing HMAC...';
+      sMeta.textContent = 'Cipher: AES-256-CTR';
+      demoExplain.innerHTML = '<strong>Step 3 — Encrypt & Sign:</strong> Each line of plaintext is transformed into unreadable ciphertext, then sealed with Dual HMAC-SHA256 verification.';
 
+      const lineEls = fileCnt.querySelectorAll('.file-line');
+      for (let i = 0; i < encryptedLines.length; i++) {
+        if (lineEls[i]) {
+          lineEls[i].classList.add('transforming');
+          await sleep(160);
+          lineEls[i].textContent = encryptedLines[i];
+          lineEls[i].classList.remove('transforming');
+          lineEls[i].classList.add('locked-line');
+        }
+        await sleep(140);
+      }
+      fileBadgeEl.textContent = 'AES-256-CTR LOCKED';
+      sTxt.textContent = '✓ File locked & HMAC signed. Encryption key wiped from RAM.';
+      sMeta.textContent = 'HMAC Pass 1 & 2: OK';
+      await sleep(1700);
+
+      // Phase 4: Verification & Decryption
       document.getElementById('tab-encrypted').classList.remove('active');
       document.getElementById('tab-decrypted').classList.add('active');
       currentTab = 'decrypted';
-      
-      fileDsp.className = 'file-display decrypted';
-      sDot.className = 'status-dot yellow';
-      sTxt.textContent = '🔑 Requesting password... Validating key...';
-      
-      await sleep(1000);
-      
-      sTxt.textContent = '🛡️ Checking HMAC signatures...';
-      await sleep(800);
-      
-      sTxt.textContent = '⚡ AES-256-CTR decrypting...';
-      
-      for (let f = 0; f <= 16; f++) {
-        const frac = f / 16;
-        let d = '';
-        for (let i = 0; i < chars.length; i++) {
-          d += (i / chars.length >= 1 - frac)
-            ? chars[i]
-            : encChars[Math.floor(Math.random() * encChars.length)];
-        }
-        fileCnt.textContent = d;
-        await sleep(50);
-      }
-      
-      sDot.className = 'status-dot green';
-      sTxt.textContent = '✓ Decrypted — HMAC verified, timestamps restored';
-      fileCnt.textContent = plainContent;
 
+      setPipeline(4, [1, 2, 3]);
+      progressBar.classList.remove('locked');
+      progressBar.style.width = '88%';
+      fileDsp.className = 'file-display decrypted';
+      fileNameEl.textContent = '🔓 secret_project.txt';
+      fileBadgeEl.className = 'file-badge decrypted';
+      fileBadgeEl.textContent = 'VERIFYING & DECRYPTING...';
+      sDot.className = 'status-dot yellow';
+      sTxt.textContent = '4/4 Verifying HMAC signatures before decrypting...';
+      sMeta.textContent = 'Checking integrity...';
+      demoExplain.innerHTML = '<strong>Step 4 — Verify & Restore:</strong> When you enter your password, GreenBox checks the HMAC signatures first to ensure no tampering occurred, then restores every byte.';
+      await sleep(900);
+
+      sTxt.textContent = '4/4 Decrypting blocks back to original file...';
+      sMeta.textContent = 'AES-256-CTR Decrypt';
+      const encLineEls = fileCnt.querySelectorAll('.file-line');
+      for (let i = 0; i < plainLines.length; i++) {
+        if (encLineEls[i]) {
+          encLineEls[i].classList.remove('locked-line');
+          encLineEls[i].classList.add('transforming');
+          await sleep(150);
+          encLineEls[i].textContent = plainLines[i];
+          encLineEls[i].classList.remove('transforming');
+          encLineEls[i].classList.add('restored-line');
+        }
+        await sleep(120);
+      }
+
+      setPipeline(0, [1, 2, 3, 4]);
+      progressBar.style.width = '100%';
+      fileBadgeEl.textContent = 'HMAC VERIFIED · RESTORED';
+      sDot.className = 'status-dot green';
+      sTxt.textContent = '✓ Decrypted — 100% identical to original, timestamps restored';
+      sMeta.textContent = 'Complete';
+      demoExplain.innerHTML = '<strong>Done!</strong> Your file was encrypted into unreadable noise and cleanly restored with your password — zero data lost.';
+
+      animateBtn.disabled = false;
+      animateBtn.textContent = '↻ Replay Flow';
       animRunning = false;
     }
 

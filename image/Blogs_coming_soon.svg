@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Blogs coming soon">
+  <defs>
+    
+    <linearGradient id="blogsGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ebd2a0" />
+      <stop offset="55%" stop-color="#e9cf9c" />
+      <stop offset="100%" stop-color="#e6cb97" />
+    </linearGradient>
+
+    
+    <linearGradient id="comingGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#c6aa74" />
+      <stop offset="28%" stop-color="#d2b982" />
+      <stop offset="50%" stop-color="#c9d399" />
+      <stop offset="72%" stop-color="#a2dfac" />
+      <stop offset="100%" stop-color="#73e2b7" />
+    </linearGradient>
+
+    <style>
+      .headline {
+        font-family: "Monument Extended", "Archivo Black", "Arial Black", "Helvetica Neue", Arial, sans-serif;
+        font-weight: 900;
+        letter-spacing: -0.02em;
+      }
+    </style>
+  </defs>
+
+  
+  <rect width="1200" height="675" fill="#090a0b" />
+
+  
+  <g transform="translate(600, 0) scale(1.24, 1)">
+    <text x="0" y="316" text-anchor="middle" font-size="132" class="headline" fill="url(#blogsGrad)">Blogs</text>
+    <text x="0" y="452" text-anchor="middle" font-size="126" class="headline" fill="url(#comingGrad)">coming soon</text>
+  </g>
+</svg>

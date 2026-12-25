@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 628" width="800" height="628" role="img" aria-label="Image converter and resizer UI">
+  <defs>
+    <style>
+      .label {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 21px;
+        font-weight: 700;
+        fill: #f0f4f8;
+      }
+      .input-text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 23px;
+        font-weight: 400;
+        fill: #f0f4f8;
+      }
+      .drop-text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 24px;
+        font-weight: 500;
+        fill: #f0f4f8;
+        letter-spacing: 0.4px;
+      }
+      .btn-text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 23px;
+        font-weight: 700;
+        fill: #f0f4f8;
+        letter-spacing: 0.4px;
+      }
+      .check-text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 21px;
+        font-weight: 400;
+        fill: #f0f4f8;
+      }
+    </style>
+  </defs>
+
+  
+  <rect x="0" y="0" width="800" height="628" fill="#1e272f" />
+  <rect x="27" y="10" width="746" height="608" rx="12" fill="#232c35" stroke="#53606c" stroke-width="1.5" />
+
+  
+  <rect x="52" y="34" width="696" height="148" rx="10" fill="#212a32" stroke="#6c7985" stroke-width="1.5" stroke-dasharray="6,5" />
+  
+  
+  <g transform="translate(382, 65)" fill="none" stroke="#7d9aa4" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M22 33 L22 2" />
+    <path d="M10 14 L22 2 L34 14" />
+    
+    <path d="M2 29 L2 39 A5 5 0 0 0 7 44 L37 44 A5 5 0 0 0 42 39 L42 29" />
+  </g>
+  <text x="400" y="148" text-anchor="middle" class="drop-text">DRAG &amp; DROP IMAGE</text>
+
+  
+  <text x="52" y="244" class="label">WIDTH (px):</text>
+  <rect x="52" y="257" width="340" height="50" rx="6" fill="#3f4851" stroke="#6c7883" stroke-width="1.5" />
+  <text x="65" y="290" class="input-text">[500]</text>
+
+  
+  <text x="416" y="244" class="label">HEIGHT (px):</text>
+  <rect x="416" y="257" width="340" height="50" rx="6" fill="#3f4851" stroke="#6c7883" stroke-width="1.5" />
+  <text x="429" y="290" class="input-text">[auto]</text>
+
+  
+  <rect x="52" y="322" width="21" height="21" rx="3" fill="#35737d" />
+  <path d="M56.5 332.5 L60.5 336.5 L68.5 327.5" fill="none" stroke="#f0f4f8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="83" y="340" class="check-text">Maintain aspect ratio</text>
+
+  
+  <rect x="52" y="370" width="704" height="50" rx="6" fill="#3f4851" stroke="#6c7883" stroke-width="1.5" />
+  <text x="65" y="403" class="input-text">Scale by %: [100]</text>
+
+  
+  <text x="52" y="460" class="label">CONVERT TO:</text>
+  <rect x="52" y="473" width="704" height="50" rx="6" fill="#3f4851" stroke="#6c7883" stroke-width="1.5" />
+  <text x="65" y="506" class="input-text">JPEG / PNG / PDF</text>
+  
+  <path d="M726 493 L735 502 L744 493" fill="none" stroke="#f0f4f8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+
+  
+  <rect x="52" y="542" width="704" height="54" rx="6" fill="#34707a" />
+  <text x="404" y="577" text-anchor="middle" class="btn-text">PROCESS &amp; DOWNLOAD</text>
+</svg>

@@ -1,29 +1,81 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Prem Malik — Ideas to Working Software</title>
-  <meta name="description" content="Portfolio of Prem Malik: Turning real problems into useful software. Web tools, desktop apps, automation, and backend systems.">
-  <meta name="keywords" content="Prem Malik, premmalik.in, Software Developer, Web Tools, Full Stack Developer, Jaipur, Spring Boot, Next.js">
+  <title>Prem Malik — Software Engineer · India · Software · Automation</title>
+  <meta name="description" content="I'm Prem Malik, based in Jaipur, India. I like finding better ways to do things with technology — making tools more useful, workflows more efficient">
   <meta name="author" content="Prem Malik">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://premmalik.in/">
 
-  <!-- Open Graph / Facebook -->
-  <meta property="og:type" content="website">
+  <!-- Open Graph -->
+  <meta property="og:type" content="profile">
+  <meta property="profile:first_name" content="Prem">
+  <meta property="profile:last_name" content="Malik">
   <meta property="og:url" content="https://premmalik.in/">
-  <meta property="og:title" content="Prem Malik — Ideas to Working Software">
-  <meta property="og:description" content="Turning real problems into useful software. Web tools, desktop apps, automation, and backend systems.">
-  <meta property="og:image" content="image/Hero_Section_image.webp">
-  <meta property="og:site_name" content="Prem Malik Portfolio">
+  <meta property="og:title" content="Prem Malik — Software Engineer · India · Software · Automation">
+  <meta property="og:description" content="I'm Prem Malik, based in Jaipur, India. I like finding better ways to do things with technology — making tools more useful, workflows more efficient">
+  <meta property="og:image" content="https://premmalik.in/image/hero/Hero_Section_image.webp">
+  <meta property="og:site_name" content="Prem Malik">
+  <meta property="og:locale" content="en_IN">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Prem Malik — Ideas to Working Software">
-  <meta name="twitter:description" content="Turning real problems into useful software. Web tools, desktop apps, automation, and backend systems.">
-  <meta name="twitter:image" content="image/Hero_Section_image.webp">
+  <meta name="twitter:title" content="Prem Malik — Software Engineer · India · Software · Automation">
+  <meta name="twitter:description" content="I'm Prem Malik, based in Jaipur, India. I like finding better ways to do things with technology — making tools more useful, workflows more efficient">
+  <meta name="twitter:image" content="https://premmalik.in/image/hero/Hero_Section_image.webp">
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://premmalik.in/#website",
+      "url": "https://premmalik.in/",
+      "name": "Prem Malik",
+      "alternateName": [
+        "premmalik.in"
+      ]
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://premmalik.in/#profile",
+      "url": "https://premmalik.in/",
+      "name": "Prem Malik — Software Engineer · India · Software · Automation",
+      "isPartOf": {
+        "@id": "https://premmalik.in/#website"
+      },
+      "mainEntity": {
+        "@id": "https://premmalik.in/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://premmalik.in/#person",
+      "name": "Prem Malik",
+      "givenName": "Prem",
+      "familyName": "Malik",
+      "url": "https://premmalik.in/",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Jaipur",
+        "addressRegion": "Rajasthan",
+        "addressCountry": "IN"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/prem-malik/",
+        "https://github.com/PremMalik"
+      ]
+    }
+  ]
+}
+  </script>
 
   <!-- Favicon -->
-  <link rel="icon" href="image/favicon.ico" type="image/x-icon">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
   <!-- Stylesheet -->
   <link rel="stylesheet" href="style.css">
@@ -35,7 +87,7 @@
       <div class="container-custom nav-container">
         <!-- Left: Brand Logo & Links -->
         <div style="display: flex; align-items: center; gap: 2rem;">
-          <a href="index.html" class="nav-brand">
+          <a href="/" class="nav-brand" aria-label="Prem Malik home">
             <span>Mm</span><span class="brand-cursor animate-blink"></span>
           </a>
           <nav class="nav-links-desktop">
@@ -118,12 +170,13 @@
 
               <!-- Main Headline -->
               <h1 class="hero-title">
+                <span style="display: block; font-size: 0.5em;">I'm Prem Malik.</span>
                 Ideas to <span class="hero-highlight">Working</span> Software.
               </h1>
 
               <!-- Subtitle Bio -->
               <p class="hero-bio">
-                I'm Prem Malik, I build useful software. Web tools, desktop apps, automation and backend systems.
+                Based in Jaipur, India, I build useful software: web tools, desktop apps, automation and backend systems.
               </p>
 
               <!-- Action Buttons -->
@@ -195,7 +248,7 @@
             <a href="redirect/greenbox.html" target="_blank" rel="noopener noreferrer" class="project-card">
               <div>
                 <div class="project-thumb-container">
-                  <img src="image/greenbox.webp" alt="GreenBox" loading="eager">
+                  <img src="image/greenbox.svg" alt="GreenBox" loading="eager">
                 </div>
                 <div class="project-card-title-row">
                   <h3 class="project-card-title">GreenBox</h3>
@@ -241,7 +294,7 @@
             <a href="redirect/imgEditer.html" target="_blank" rel="noopener noreferrer" class="project-card">
               <div>
                 <div class="project-thumb-container">
-                  <img src="image/image-convert.webp" alt="Image Converter" loading="eager">
+                  <img src="image/image-convert.svg" alt="Image Converter" loading="eager">
                 </div>
                 <div class="project-card-title-row">
                   <h3 class="project-card-title">Image Converter</h3>
@@ -284,7 +337,7 @@
             </a>
 
             <!-- Project 5: Split-Bills — Desktop -->
-            <a href="redirect/splitwise-desktop/index.html" target="_blank" rel="noopener noreferrer" class="project-card">
+            <a href="redirect/splitwise-desktop.html" target="_blank" rel="noopener noreferrer" class="project-card">
               <div>
                 <div class="project-thumb-container">
                   <img src="image/splitwise-desktop.webp" alt="Split-Bills — Desktop" loading="eager">
@@ -307,10 +360,10 @@
             </a>
 
             <!-- Project 6: Blogs of tech-Tips -->
-            <a href="https://github.com/PremMalik" target="_blank" rel="noopener noreferrer" class="project-card">
+            <a href="redirect/blogSoon.html" target="_blank" rel="noopener noreferrer" class="project-card">
               <div>
                 <div class="project-thumb-container">
-                  <img src="image/Blogs_coming_soon.webp" alt="Blogs of tech-Tips" loading="eager">
+                  <img src="image/Blogs_coming_soon.svg" alt="Blogs of tech-Tips" loading="eager">
                 </div>
                 <div class="project-card-title-row">
                   <h3 class="project-card-title">Blogs of tech-Tips</h3>
@@ -365,14 +418,14 @@
         <div class="container-custom">
           <div class="section-eyebrow" style="margin-bottom: 0.5rem;">
             <span style="width: 0.5rem; height: 0.5rem; border-radius: 50%; background-color: var(--accent-green); display: inline-block;"></span>
-            <span>A BIT ABOUT ME</span>
+            <span>ABOUT PREM MALIK</span>
           </div>
 
           <div class="about-grid">
             <!-- Left Headline -->
             <div class="about-col-headline">
               <h3 class="about-headline">
-                A guy who likes<br>building things.
+                A guy who likes <br>building things.
               </h3>
               <!-- Hand-drawn double underline strokes -->
               <div class="about-underline-svg">
@@ -386,7 +439,10 @@
             <!-- Center Manifesto -->
             <div class="about-col-manifesto">
               <p>
-                I'm Prem, a developer from Jaipur, India. I like computers for the same reason I like software: I want to know how the thing actually works. I build practical software, usually because I needed it, someone around me needed it, or I got annoyed enough by the existing solution to make my own.
+                I'm Prem Malik, based in Jaipur, India. I like finding better ways to do things with technology — making tools more useful, workflows more efficient, and everyday problems a little less complicated.
+              </p>
+              <p>
+                I'm naturally drawn to experimenting with ideas, automating things that shouldn't need manual effort, and building solutions when existing ones don't quite fit. Sometimes it's a small utility, sometimes a bigger system.
               </p>
               <p>
                 I care <span class="underline-emerald">more about working software</span> than impressive words.
@@ -398,7 +454,7 @@
               <blockquote class="about-quote-text">
                 “Ideas turn into software with a bit of curiosity, coffee and consistency. ”
               </blockquote>
-              <cite class="about-quote-author">— Prem</cite>
+              <cite class="about-quote-author">— Prem Malik</cite>
             </div>
           </div>
         </div>
@@ -478,7 +534,7 @@
               <!-- Right: Graphic Illustration -->
               <div class="cta-col-graphic">
                 <div class="chalkboard-box">
-                  <img src="image/good-ideas.png" alt="Good Ideas Welcome!" loading="eager">
+                  <img src="image/good-ideas.svg" alt="Good Ideas Welcome!" loading="eager">
                 </div>
               </div>
             </div>
@@ -492,7 +548,7 @@
       <div class="container-custom footer-inner">
         <!-- Brand & Motto -->
         <div class="footer-brand">
-          <a href="index.html" class="footer-domain">premmalik.in</a>
+          <a href="/" class="footer-domain">Prem Malik · premmalik.in</a>
           <span style="color: #3f3f46; user-select: none;">|</span>
           <span>Build a more useful internet.</span>
         </div>
